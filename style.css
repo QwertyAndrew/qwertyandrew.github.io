@@ -26,6 +26,37 @@
     --line-height-body: 1.6;
 }
 
+/* NUTSHELL TEST PLS DELETE THIS THANKS */
+/* Nutshell expandable links */
+.nutshell-expandable {
+    color: var(--primary);
+    text-decoration: underline;
+    border-bottom-style: none;
+    transition: color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.nutshell-expandable:hover {
+    color: var(--accent);
+    border-bottom-style: none;
+}
+
+.nutshell-ball-up {
+    display: none;
+}
+
+.nutshell-ball-down {
+    display: none;
+}
+
+.nutshell-bubble-from {
+    display: none;
+}
+
+.nutshell-bubble-overflow-embed-button {
+    display: none;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -1349,8 +1380,8 @@ main>.page {
 .articleBlog>p,
 .articleBlog>.subheading {
     width: 100%;
-    text-align: justify;
-    justify-content: newspaper;
+    /* text-align: justify; */
+    /* justify-content: newspaper; */
     color: var(--text);
 }
 

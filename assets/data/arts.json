@@ -6,7 +6,7 @@
             "description": "A one-month project where I had the opportunity to practice my 3D modelling skills using Blender, by recreating a robot wolf from the Zoids Animated Series. The poster was created with Figma.",
             "links": [
                 {
-                    "label": "Devlog",
+                    "label": "Fieldnotes",
                     "url": "fieldnotes/commandwolf.html"
                 }
             ],
@@ -17,23 +17,45 @@
                     "alt": ""
                 },
                 {
-                    "type": "image",
-                    "src": "assets/images/works/arts/robotwolfposter.webp",
-                    "alt": ""
-                },
-                {
                     "type": "video",
                     "src": "assets/images/works/arts/wolfiecolorshowcase.webm",
                     "alt": ""
                 },
                 {
-                    "type": "video",
-                    "src": "assets/images/works/arts/wolfievisorshowcase.webm",
+                    "type": "image",
+                    "src": "assets/images/works/arts/WolfieBlenderBTS.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/WolfieBlenderBTS.webp",
+                    "src": "assets/images/works/arts/robotwolfposter.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
+            "title": "Audio Visualizer",
+            "description": "A one-month Blender project where I want to create an audio visualizer that's similiar to NoCopyrightSound labels. This is a Geometry Nodes practice as well, for me to get a grasp on how Geometry Node works in Blender.",
+            "links": [
+                {
+                    "label": "Fieldnotes (empty for now)",
+                    "url": ""
+                }
+            ],
+            "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/arts/ncsblob.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsangle.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsbts.webp",
                     "alt": ""
                 }
             ]
@@ -41,7 +63,7 @@
         {
             "title": "Solar Pulse Systems",
             "role": "3D Environment Artist, Video Editor, VFX/SFX Designer",
-            "description": "A Virtual Production project from my university, where we create a short Sci-fi comedy film using the Pixel Playground's Volume. I'm in charged of the environment design for the Exploration department, created with Blender and Unreal Engine, video editing using Davinci Resolve.",
+            "description": "A Virtual Production project from my university, where we create a short Sci-fi comedy film using the Pixel Playground's Volume. I'm in charged of the Environment Design for the Exploration department, created with Blender. I used Unreal Engine for The Volume. For video editing, I used Davinci Resolve.",
             "links": [
                 {
                     "label": "YouTube",
@@ -50,13 +72,13 @@
             ],
             "media": [
                 {
-                    "type": "image",
-                    "src": "assets/images/works/arts/spsposter1.webp",
+                    "type": "video",
+                    "src": "assets/images/works/arts/vfxsps.webm",
                     "alt": ""
                 },
                 {
-                    "type": "video",
-                    "src": "assets/images/works/arts/vfxsps.webm",
+                    "type": "image",
+                    "src": "assets/images/works/arts/spsposter1.webp",
                     "alt": ""
                 },
                 {
@@ -73,11 +95,11 @@
         },
         {
             "title": "Stray",
-            "description": "This is a one week project during the summer, a 3D art created with Blender, drawing using FireAlpaca, and Figma for extra post-processing. This work is used for a music cover art!",
+            "description": "This is a one week project during the summer, a 3D art created with Blender, drawing overlay using FireAlpaca, and Figma for extra post-processing / additional graphics. This work is used for our team's music cover art!",
             "links": [
                 {
-                    "label": "Devlog",
-                    "url": "example.com"
+                    "label": "Fieldnotes (empty for now)",
+                    "url": ""
                 },
                 {
                     "label": "Soundcloud",
@@ -109,7 +131,7 @@
         },
         {
             "title": "Samplicity X GenreComp",
-            "description": "A Cover Art project for Samplicity Community event from FORM. The art was created with Blender, along side Figma for additional post-processing.",
+            "description": "A Cover Art project for Samplicity Community Event from FORM (an event where musician have to make a track using given samples). The art was created with Blender, along side Figma for additional post-processing / graphics.",
             "links": [
                 {
                     "label": "YouTube",
@@ -141,11 +163,11 @@
         },
         {
             "title": "100 Days In [FORM] Civilization",
-            "description": "A cover art project collaborated with Kate Chaos (she worked on the poster), created with Blender, for a 50vs50 community event in FORM.",
+            "description": "A cover art project collaborated with Kate Chaos (she worked on the poster), created with Blender, for a 50vs50 Community Event in FORM (an event where 2 big teams, each contains 10 musicians, make a track to compete each other).",
             "links": [
                 {
-                    "label": "Devlog",
-                    "url": "example.com"
+                    "label": "Fieldnotes (empty for now)",
+                    "url": ""
                 },
                 {
                     "label": "Soundcloud",
