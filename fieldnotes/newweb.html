@@ -110,23 +110,12 @@
             </div>
         </div>
         <!-- Mandatory, do not change the above -->
-        <h2 class="subheading" id="nutshellTest">Nutshell</h2>
-
-        <p>
-            Mmm... Nutshell test...
-            <a href="#nutshellTestContent">:Click me to show more information about this!</a>
-        </p>
-
-        <h3>:x nutshellTestContent</h3>
-
-        <p>This is a hidden nutshell that you cannot see, well you can see now, that's great!</p>
-        <p>additionally, you can also see this image, hopefully</p>
-        <img src="../assets/images/fieldnotes/newweb/firstPortfolio.webp">
-        <p>Baibai :3</p>
 
         <h2 class="subheading">Introduction</h2>
-        <p>Technically... I already have a portfolio website:</p>
-
+        <p>
+            Technically, I already have a portfolio website:
+        </p>
+        
         <figure>
             <img src="../assets/images/fieldnotes/newweb/firstPortfolio.webp"
                 alt="A screenshot of my first portfolio website, created in 2023 during my third semester.">
@@ -134,11 +123,13 @@
                 [ My first portfolio website during my second year ]
             </figcaption>
         </figure>
-
+        
         <p>
-            Despite I think it's pretty cool and all, I found a couple of <i>nasty</i> things about the website.
-            <br>
-            <br>
+            However, I found a couple of <a href="#nutshell_oldPortfolioBug">:nasty things about it</a>. Therefore, out of pure spite, I decided to start making a completely new portfolio website that can be maintained easily in the future.
+        </p>
+
+        <h3>:x nutshell_oldPortfolioBug</h3>
+        <p>
             One, it is not mobile friendly.
             <br>
             Back then, I was <i>waaaaay</i> too focused on designing it on desktop,
@@ -173,10 +164,8 @@
 
         <p>
             I, generally hate it, and reiterating my old code would drive me crazy!
-            <br>
-            So... out of pure spite, I decided to start making a completely new portfolio website that can be maintained
-            easily.
         </p>
+
         <h2 class="subheading">Tiny research</h2>
         <p>I started with some quick research and put my findings together. The keyword here is <b>ART</b> Portfolio. I
             checked out a couple of portfolios on the internet, my favourites would be from <a
@@ -529,16 +518,8 @@
     <script src="../script/blognavigation.js"></script>
     <script src="../script/mobilenavigation.js"></script>
 
-    <!-- Nutshell library -->
-    <script src="https://cdn.jsdelivr.net/gh/ncase/nutshell/nutshell.js"></script>
-    <!-- Options for Nutshell -->
-    <script>
-        Nutshell.setOptions({
-            startOnLoad: true, // Start Nutshell on load? (default: true)
-            lang: 'en', // Language (default: 'en', which is English)
-            dontEmbedHeadings: true, // If 'true', removes the "embed this as a nutshell" option on headings
-        });
-    </script>
+    <!-- Nutshell library, shout out to Nicky Case :3 -->
+    <script src="../script/nutshell_NC.js"></script>
 </body>
 
 </html>

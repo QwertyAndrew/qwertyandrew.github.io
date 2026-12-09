@@ -76,8 +76,6 @@ body {
     color: var(--primary);
     text-decoration: underline;
     border-bottom-style: none;
-    transition: color 0.2s ease,
-        border-color 0.2s ease;
 }
 
 .nutshell-expandable:hover {
@@ -101,6 +99,7 @@ body {
     display: none;
 }
 
+/* nutshell close icon here */
 .nutshell-bubble-overflow-close {
     font-family: "forcedsquare";
     font-size: var(--font-lg);
@@ -111,27 +110,71 @@ body {
     position: relative;
 }
 
-.nutshell-bubble-overflow-section{
-    padding-bottom: 0;
+.nutshell-bubble-overflow{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.nutshell-bubble-overflow-section > div{
+.nutshell-bubble-overflow-section {
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.nutshell-bubble-overflow-section>div {
     margin: 0;
     padding-top: 1rem;
 }
 
-.nutshell-bubble-overflow-section > div > img{
-    border-radius: 1rem;
+.nutshell-bubble-overflow-section figure {
     margin: 1vmin 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.nutshell-bubble{
-    border-color: var(--secondary);
+.nutshell-bubble-overflow-section figure > figcaption {
+    padding: 1.5vmin 2vmin;
+
+    font-family: "lexend";
+    font-size: var(--font-xs);
+    font-weight: 100;
+    line-height: var(--line-height-tight);
+
+    color: var(--secondary);
+}
+
+.nutshell-bubble-overflow-section img {
+    border-radius: 1rem;
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+}
+
+.nutshell-bubble {
+    border: 1px solid var(--secondary);
     box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
 }
 
-.nutshell-bubble-arrow{
+.nutshell-bubble-overflow[mode=opening] {
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+    grid-template-rows: 1fr;
+}
+
+.nutshell-bubble-overflow[mode=closing] {
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+    grid-template-rows: 0fr;
+}
+
+.nutshell-bubble-arrow {
     border-bottom-color: var(--secondary);
+}
+
+.nutshell-followup {
+    color: var(--secondary);
+    opacity: 1;
+}
+
+.nutshell-expandable .nutshell-expandable-text {
+    padding-left: 0;
 }
 
 /* Nav Tab */
