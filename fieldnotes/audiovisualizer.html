@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Basic metadata -->
+    <title>Geometry Nodes Audio Visualizer / QA's Fieldnotes</title>
+    <meta name="description"
+        content="A fieldnotes where I explained how I create an Audio Visualizer using Geometry Nodes in Blender." />
+
+    <!-- Open Graph: Discord, Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="article" />
+
+    <!-- Blog's title, change this -->
+    <meta property="og:title" content="Geometry Nodes Audio Visualizer" />
+
+    <meta property="og:description"
+        content="A fieldnotes where I explained how I create an Audio Visualizer using Geometry Nodes in Blender." />
+    <meta property="og:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-commandwolf.png" />
+    <meta property="og:url" content="https://qwertyandrew.github.io/fieldnotes/commandwolf.html" />
+
+    <!-- Don't change this -->
+    <meta property="og:site_name" content="QA's Portfolio" />
+
+    <!-- Twitter / X card metadata -->
+    <!-- Blog's title, change this -->
+    <meta name="twitter:title" content="Geometry Nodes Audio Visualizer" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description"
+        content="A fieldnotes where I explained how I create an Audio Visualizer using Geometry Nodes in Blender." />
+    <meta name="twitter:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-commandwolf.png" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+    <!-- For mobile layout -->
+    <button class="menu-button" aria-label="Open navigation">
+        <img src="../assets/images/icons/menu.svg" alt="">
+    </button>
+    <!-- Navigation bar on the left -->
+    <nav>
+        <ul>
+            <li>
+                <a href="../index.html" class="nav-link">
+                    <div class="nav-link-indicator">
+                        <div class="nav-link-line"></div>
+                    </div>
+                    Works
+                </a>
+            </li>
+
+            <li>
+                <a href="../fieldnotes.html" class="nav-link active">
+                    <div class="nav-link-indicator active"></div>
+                    Fieldnotes
+                </a>
+
+                <ul class="nav-submenu">
+                    <!-- LEAVE THIS EMPTY -->
+                </ul>
+            </li>
+
+            <li>
+                <a href="../about.html" class="nav-link">
+                    <div class="nav-link-indicator"></div>
+                    About
+                </a>
+            </li>
+        </ul>
+
+        <footer class="nav-footer">
+            <a href="mailto:anhlequang04@gmail.com" class="mail">
+                anhlequang04@gmail.com
+            </a>
+
+            <div class="socials-container">
+                <a href="https://github.com/QwertyAndrew" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="../assets/images/misc/github.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/in/le-q-034230240/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+                    <img src="../assets/images/misc/linkedin.svg" alt="">
+                </a>
+
+                <a href="https://bsky.app/profile/qwertyandrew.bsky.social" target="_blank" rel="noopener noreferrer"
+                    aria-label="Bluesky">
+                    <img src="../assets/images/misc/bsky.svg" alt="">
+                </a>
+            </div>
+        </footer>
+
+        <img class="navBGImage" alt="">
+        <div class="line"></div>
+    </nav>
+
+    <main class="articleBlog">
+        <!-- Mandatory, do not change the below -->
+        <h1 class="title"></h1>
+        <div class="articleMeta">
+            <ul class="tagContainer"></ul>
+            <div class="blogInfo">
+                <time></time>
+                <div class="dotDivider"></div>
+                <span class="readingTime"></span>
+            </div>
+        </div>
+        <!-- Mandatory, do not change the above -->
+
+        <h2 class="subheading">Introduction</h2>
+        <p>
+            Something bothers me... As I'm listening to NCS music for nostalgia, I noticed that they have their <a
+                href="#nutshell_ncsimage">:signature audio visualizer</a>. However, I noticed that apparently no one on
+            the internet have ever tried to recreate this audio visualizer using Blender before.
+            <br><br>
+            So, I decided to try making my own audio visualizer using Blender, that's similar to NCS!
+        </p>
+
+
+
+        <h3>:x nutshell_ncsimage</h3>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/audiovisualizer/logoandvisualizer.webp"
+                alt="Image of NCS logo with their own audio visualizer on the right">
+            <figcaption>
+                [ Image of NCS logo with their own audio visualizer on the right ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_lowPolyReason</h3>
+        <p>
+            The reason why is low-poly is actually harder than high-poly models. We can add extra details easily to an
+            object, but having a limit on the polygon
+            count, that is hard! How I would add details, without adding extra polygons?
+        </p>
+
+        <h2 class="subheading">Research</h2>
+
+        <p>
+            I know that in Blender you can baked sound, but thanks to the new update, you can now baked sounds in a set
+            frequency, meaning you can baked the lows, mids, and highs individually! After baking the sounds, the lowest
+            value will be 0, and the highest value is 2.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/audiovisualizer/bakedgraph.webp"
+                alt="Baked sound value inside the graph editor">
+            <figcaption>
+                [ Baked sound value inside the graph editor ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I can use that adjust the mesh! Since Geometry nodes exist, I decided to <a
+                href="#nutshell_learnGeoNode">:learn geometry nodes</a> to make the
+            visualizer.
+            I want the audio visualizer to be simple, so I will go for 3 main variables, <a href="#nutshell_threeValue">:Bass, Mids and Highs</a>.
+        </p>
+
+        <h3>:x nutshell_threeValue</h3>
+        <p>
+            <b>Bass</b> should adjust the density of the particle.
+            <br>
+            <b>Mids</b> should adjust the main noise intensity of the particle.
+            <br>
+            <b>Highs</b> should adjust the secondary noise intensity of the particle, which applies on top of the mids.
+        </p>
+
+        <h3>:x nutshell_learnGeoNode</h3>
+        <p>
+            Learning geometry nodes is surprisingly easy, maybe because I love node graph system in Blender!
+            That is why any software that has a graph system, like for shaders, I can learn it in a day or two.
+        </p>
+
+        <h2 class="subheading">V1.0</h2>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/v1.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Snippet of Version 1.0 ]
+            </figcaption>
+        </figure>
+
+        <p>
+            This first version is pretty dirty, the geometry node graph didn't have any optimization at all, therefore it is hard to customize if I want to change specific things in the audio visualizer. 
+            <br><br>
+            Also, small complaint, notice how it is not a perfect circle? The reason why is because I did the masking first and then the displacement, but it's supposed to be displacement first and then masking to create the perfect circle!
+        </p>
+
+        <h2 class="subheading">V2.0</h2>
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/v2.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Snippet of Version 2.0 ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I believe this one is better, this is also where the <a href="#nutshell_betterGeoGraph">:geometry graph</a> is cleaner now!
+            <br><br>
+            One of the feedback I got is from a Discord server I'm in, they wondered if it's in another shape instead of a circle. Right now, the circle mask created using math, it's based on the origin point of the object and threshold the length to have a circle. 
+            <br><br>
+            But... technically a mask is just 2 variables, 1s or 0s, so by adding an image texture that's separate 2 sides, it is possible!
+        </p>
+
+        <h3>:x nutshell_betterGeoGraph</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/audiovisualizer/betterGeoGraph.webp"
+                alt="Screenshot of the Geometry Node Graph for the audio visualizer">
+            <figcaption>
+                [ Screenshot of the Geometry Node Graph for the audio visualizer ]
+            </figcaption>
+        </figure>
+
+        <p>
+            It can be cleaner, but this is just perfectionism, as it just small changes :P
+        </p>
+
+        <h2 class="subheading">Rigging</h2>
+
+        <p>
+            Man made horror beyond my comprehension, <a href="#nutshell_riggingHard">:rigging is hard</a>. I started
+            with the torso first, and then the right side of the mech. Then, I applied the symmetry function
+            from the right to the left and this is what I got!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/riggingtest.webp"
+                alt="Screenshot of the final rig set up for the mech">
+            <figcaption>
+                [ Screenshot of the final rig set up for the mech ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I use Parent to Bone method, apply this to all parts of the model, and done. Let's do a posing test.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/posetestrender.webp"
+                alt="Render of Command Wolf posing to the camera">
+            <figcaption>
+                [ Render of Command Wolf posing to the camera ]
+            </figcaption>
+        </figure>
+
+        <p>
+            This is not worth the experience, as adjusting individual bones are very tedious. Luckily, to solve this
+            issue, I need to implement a
+            <b>Control system</b>.
+        </p>
+
+        <h3>:x nutshell_riggingHard</h3>
+        <p>
+            I'm glad that I found this <a href="https://www.youtube.com/watch?v=3RSwjZLClRc" target="_blank"
+                rel="noopener noreferrer">amazing video from
+                Doodley</a> tho, he explained rigging for casual people who aren't in the 3D fields. This video alone
+            helped me a lot on understanding how complex rigs in animated movies and video games work! I also found <a
+                href="https://www.youtube.com/watch?v=DDeB4tDVCGY" target="_blank" rel="noopener noreferrer">a video on
+                rigging</a> in practice using Blender,
+            learning the theory first helped with understanding the video too! Based on the video, I used <b>Rigid
+                Rigging method</b> from Joey for my mech. It's a robot, not an organic character, therefore there's no
+            need in weight painting.
+        </p>
+
+        <h2 class="subheading">Controls</h2>
+
+        <p>
+            So, my goal is to make the rig <b>artist-friendly</b>, if I send this to an artist, they should know how to
+            use the rig by interacting around.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/IKworking.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video of me playing with the rig, the IK bones are now replaced with shapes ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/turretworking.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video of me playing with the rig, now with working Turret ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I want to try this new rig to see if I can pose better and easier. And good news! It
+            is <b>MUCH easier to pose</b> with this set up now, I created this pose in less than 15 minutes, while for
+            the previous pose took me an hour.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/posingtest2.webp"
+                alt="Screenshot of the wolf's new pose using the new rig set up">
+            <figcaption>
+                [ Screenshot of the wolf's new pose using the new rig set up ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Animating</h2>
+
+        <p>
+            Since this is a dog/wolf, or a quadruple, <a href="#nutshell_quadRun">:I checked for reference and learned
+                how they run.</a>
+            <br><br>
+            Firstly, I created the main keyframes, and it looks like this:
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/mainkf.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the main keyframes ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Then I contract all keyframes, so that the movement can be a bit faster. I also add additional small
+            animation for the exhaust, and making the head stabilized. To make the animation more natural, I apply
+            "noise" to the keyframes, by giving individual keys an offset:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/noiseinanimation.webp"
+                alt="Screenshot of the keyframes with noise offsets">
+            <figcaption>
+                [ Screenshot of the keyframes with noise offsets ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/runningraw.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the final animation ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_quadRun</h3>
+        <p>
+            Based on <a href="https://www.youtube.com/watch?v=DmGlaKeLBVY" target="_blank"
+                rel="noopener noreferrer">this video on how to animate an animal run
+                cycle</a>, I learned that there are 5-6 main stage of the animation.
+            <br><br>
+            <b>Contact, or Extension:</b> Front legs stretched forward, back legs stretched backward. Body is fully
+            extended.
+            <br><br>
+            <b>Going down:</b> The front legs begin absorbing impact. Spine compresses slightly downward.
+            <br><br>
+            <b>Passing:</b> Back legs move under the body. Front legs pull backward. Body starts lifting again.
+            <br><br>
+            <b>Full contraction:</b> All legs tucked closer beneath the body. <i>Apparently this is the “coiled spring”
+                pose, the back legs about to touch the ground.</i>
+            <br><br>
+            <b>Leap:</b> The wolf fully off the ground. Spine extends again. Front legs reaching forward/backward, while
+            the back legs pushing up.
+        </p>
+
+        <h2 class="subheading">Iteration</h2>
+
+        <p>
+            For the texture, I gathered lots of feedback, to which the majority going for the <b>warm color</b>. But in
+            the end, it's about the <b>context</b>.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/feedbackontexturing.webp"
+                alt="Collage of screenshots, feedback from multiple people in different Discord server">
+            <figcaption>
+                [ Collage of screenshots, feedback from multiple people in different Discord server ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Based on these feedback, I iterated the coloring a bit so it follows the <b>60/30/10 rule</b>, suggested by
+            my assessor. I even attempted to try <b>Non-Photorealism-Render</b> style.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/newshaderanimation.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the final animation with NPR shader ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Environment</h2>
+
+        <p>
+            Right now the wolf is running in a void, I want to add some <a
+                href="#nutshell_environmentReason">:environments</a>.
+            The environment must move from right to left. I have combined all assets I have placed, into one object
+            where I can animate it. I tried using <a href="#nutshell_emptyDidNotWork">:empty</a> but it did not work.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/movingenvironment.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing how the environment moves in Blender ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Despite that the background will move fast, I still make sure the environment has the same shader
+            style as the wolf, using NPR, Posterizing, and Grease Pencil. <i>I am not sure if this necessary or not</i>,
+            so this is just for consistency sake.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/shadertoenvironment.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showing how I implement the same NPR shader to the entire environment ]
+            </figcaption>
+        </figure>
+
+        <p>
+            For the sky, I can't use a realistic skybox. I will keep the lighting but change the sky, by implementing a
+            <b>flat plane</b>.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/skyboxtest.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showing how I use a flat sky plane for the background sky ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_environmentReason</h3>
+        <p>
+            Not only to have something interesting in the background instead of a solid color, but to give a sense of
+            <b>scale</b>. I can use the
+            environment to show how big the wolf is!
+            <br><br>
+            Since this is out of my scope, <b>I will not model the environments</b>. Instead, I will use <a
+                href="https://kenney.nl/assets" target="_blank" rel="noopener noreferrer">Kenney's free assets</a>
+            available to use.
+        </p>
+
+        <h3>:x nutshell_emptyDidNotWork</h3>
+        <p>
+            So what I did is parent everything inside an empty, and then use an array modify.
+            Unfortunately, Array modifier does not work with Empty... for some reason >:[
+        </p>
+
+        <h2 class="subheading">Motion Blur</h2>
+
+        <p>
+            I want to experiment with motion blur, it's a cool way to create some energy and speed. Luckily this is
+            EEVEE, so I can quickly test out how motion blur would look like!
+
+            I found out a <a href="#nutshell_selectiveBlur">:selective blur plugin</a>, implement, and this is the final
+            animation:
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/finalanimation.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Final animation video ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_selectiveBlur</h3>
+        <p>
+            <a href="https://github.com/GitSauce2/selective_motion_blur" target="_blank" rel="noopener noreferrer">
+                Selective Blur plugin</a> helps with motion blur but with a pass. Basically, I can make the robot wolf
+            have no motion blur, while the
+            background is.
+            <br><br>
+            This helps the movement of the wolf to be more clear!
+            <br><br>
+            The downside of this, is the render time will cost at
+            least <b>7 minutes</b>, not a big deal though, just something I would like to mention.
+        </p>
+
+        <h2 class="subheading">Reflection</h2>
+
+        <p>
+            I like how this is supposed to be a one-week project, but it leads to a one-month project.
+            <br><br>
+            This is by far the biggest personal project I have ever done and documented! I want to add some more for
+            this project, but definitely not now due to time constraints, so my journey ends here. I found modelling and
+            animating quite relaxing, while creating the rig and texturing feels boring and mundane for me. You had to
+            start rigging first before animating anyways, so hard work pays off! I learned a lot on this personal
+            project, this really helps me to find something I like after using Blender for so long. This project helps
+            me to decide that I want to become a 3D artist and I want to model more characters in the future, maybe
+            during summer break or during the game production semester.
+            <br><br>
+            Thanks Chris for an amazing personal project!
+        </p>
+    </main>
+
+    <script src="../script/blogarticle.js"></script>
+    <script src="../script/blognavigation.js"></script>
+    <script src="../script/mobilenavigation.js"></script>
+    <script src="../script/nutshell_NC.js"></script>
+
+</body>
+
+</html>

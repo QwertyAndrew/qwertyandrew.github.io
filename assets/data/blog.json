@@ -18,5 +18,14 @@
             "Rigging",
             "Animating"
         ]
+    },
+    {
+        "title": "Geometry Nodes Audio Visualizer",
+        "date": "2026-11-07",
+        "image": "assets/images/fieldnotes/audiovisualizer/THUMBNAIL.webp",
+        "url": "fieldnotes/audiovisualizer.html",
+        "tags": [
+            "Geometry Nodes"
+        ]
     }
 ]

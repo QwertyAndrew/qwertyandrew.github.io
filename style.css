@@ -169,6 +169,7 @@ body {
     cursor: pointer;
     opacity: 0.33;
     position: relative;
+    line-height: var(--line-height-tight);
 }
 
 .nutshell-bubble-overflow {
@@ -212,9 +213,22 @@ body {
     color: var(--secondary);
 }
 
-.nutshell-bubble-overflow-section img {
+.nutshell-bubble-overflow-section img,
+.nutshell-bubble-overflow-section video {
     border-radius: 1rem;
     box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+}
+
+.nutshell-bubble-overflow-section b{
+    font-weight: bold;
+}
+
+.nutshell-bubble-overflow-section a{
+    color: var(--primary);
+}
+
+.nutshell-bubble-overflow-section a:hover{
+    color: var(--accent);
 }
 
 .nutshell-bubble {
@@ -602,8 +616,6 @@ main>.page {
     scale: 0.9;
     letter-spacing: 0.5vmin;
 }
-
-
 
 /* THE GALLERY */
 .scrollable-gallery {

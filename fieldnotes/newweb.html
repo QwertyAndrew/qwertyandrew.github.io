@@ -228,14 +228,12 @@
         </figure>
 
         <p>
-            I tried to go for something like Pinterest, where I don't want any nonsense. When people open my
+            I tried to go for something like Pinterest. When people open my
             portfolio, I want to showcase my cool stuff first, and then if they're impressed, they can check the about
             me section.
             <br><br>
             Additionally, the Disc rotating on the right side seems to be the most impressive instead of a grid layout
-            like Pinterest, I guess it is also a way to show the cover art of that music I made too!
-            <br><br>
-            It is heavily inspired by <a href="#nutshell_unbeatableUI">:Unbeatable Pause UI</a>.
+            like Pinterest, I guess it is also a way to show the cover art of that music I made too! Heavily inspired by <a href="#nutshell_unbeatableUI">:Unbeatable Pause UI</a>.
             <br><br>
             Based on the Lo-fi Prototype, I can now make a Hi-fi version of it:
         </p>
@@ -301,17 +299,7 @@
         <p>
             It also works when you use the previous page functionality from your browser too, super neat.
             <br><br>
-            Next up is the Pinterest grid. The layout used by them apparently is called a <b>Masonry layout</b> (also
-            known as a waterfall layout). So, the idea is unlike a bento box grid, it has the same column width, but
-            various heights! Because the height matters, I divided the image or video into 3 categories:
-            <br><br>
-            - Portrait
-            <br>
-            - Landscape
-            <br>
-            - Square
-            <br><br>
-            To add images, I do not want to add them manually in HTML, I will use JSON, it's similiar to Metadata stuff.
+            Next up is the <a href="#nutshell_pinterestStyle">:Pinterest grid</a>. To add images, I do not want to add them manually in HTML, I will use JSON, it's similiar to Metadata stuff.
         </p>
 
         <figure>
@@ -320,11 +308,6 @@
                 [ Snippet of my Art JSON Data ]
             </figcaption>
         </figure>
-
-        <p>
-            Using the art JSON data, I can let JavaScript implement the images inside the HTML, without me manually
-            adding the image tag:
-        </p>
 
         <figure>
             <video src="../assets/images/fieldnotes/newweb/masonry.webm" autoplay loop muted>
@@ -385,6 +368,13 @@
             Initially I added those kind of lines that exist on a vinyl, but according to my friend's feedback, <a
                 href="#nutshell_cdComparison">:that is
                 not how DVD works</a>, so I <b>must</b> make it smooth.
+        </p>
+
+        <h3>:x nutshell_pinterestStyle</h3>
+        <p>
+            The layout used by them apparently is called a <b>Masonry layout</b> (also
+            known as a waterfall layout). So, the idea is unlike a bento box grid, it has the same column width, but
+            various heights! Because the height matters, I divided the image or video into 3 categories: Portrait, Landscape, Square.
         </p>
 
         <h3>:x nutshell_cdComparison</h3>
