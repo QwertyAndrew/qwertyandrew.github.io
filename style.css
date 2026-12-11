@@ -72,6 +72,46 @@ body {
 }
 
 /* NUTSHELL STUFF */
+.nutshell-bubble {
+    /* Gon' stretch out */
+    display: inline-block;
+    width: 100%;
+
+    /* It's nice & speech-bubble-lookin' */
+    /* border: 1px solid black; */
+    /*border: 1px solid #ddd;*/
+    border-radius: 1rem;
+
+    /* For the speech-bubble arrow */
+    position: relative;
+    margin-top: 22px;
+    margin-bottom: 1vmin;
+}
+
+.nutshell-bubble-arrow {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 20px solid var(--secondary);
+    position: absolute;
+    top: -20px;
+    pointer-events: none;
+}
+
+.nutshell-bubble-arrow::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 20px solid var(--background);
+    position: absolute;
+    top: 2px;
+    left: -20px;
+    pointer-events: none;
+}
+
 .nutshell-expandable {
     color: var(--primary);
     text-decoration: underline;
@@ -83,14 +123,6 @@ body {
     border-bottom-style: none;
 }
 
-.nutshell-ball-up {
-    display: none;
-}
-
-.nutshell-ball-down {
-    display: none;
-}
-
 .nutshell-bubble-from {
     display: none;
 }
@@ -99,21 +131,57 @@ body {
     display: none;
 }
 
+#nutshell-close-all {
+
+    /* Top-right */
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    /* Fades in & out */
+    transition: all 0.5s ease-in-out;
+    opacity: 0;
+    text-align: right;
+    cursor: pointer;
+
+    /* Little text */
+    font-size: var(--font-xs);
+    font-family: "lexend";
+    color: var(--secondary);
+    /* line-height: 1.2em; */
+
+    /* Rounded corner */
+    padding: 1vmin;
+}
+
+#nutshell-close-all[show=yes] {
+    opacity: 1;
+}
+
+#nutshell-close-all[show=no] {
+    opacity: 0;
+}
+
 /* nutshell close icon here */
 .nutshell-bubble-overflow-close {
     font-family: "forcedsquare";
-    font-size: var(--font-lg);
+    font-size: var(--font-xl);
     cursor: pointer;
     opacity: 0.33;
-    transition: opacity 0.1s ease-in-out;
-
     position: relative;
 }
 
-.nutshell-bubble-overflow{
+.nutshell-bubble-overflow {
     display: grid;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nutshell-bubble-overflow[mode=opening] {
+    grid-template-rows: 1fr;
+}
+
+.nutshell-bubble-overflow[mode=closing] {
     grid-template-rows: 0fr;
-    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .nutshell-bubble-overflow-section {
@@ -133,7 +201,7 @@ body {
     align-items: center;
 }
 
-.nutshell-bubble-overflow-section figure > figcaption {
+.nutshell-bubble-overflow-section figure>figcaption {
     padding: 1.5vmin 2vmin;
 
     font-family: "lexend";
@@ -154,23 +222,9 @@ body {
     box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
 }
 
-.nutshell-bubble-overflow[mode=opening] {
-    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
-    grid-template-rows: 1fr;
-}
-
-.nutshell-bubble-overflow[mode=closing] {
-    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
-    grid-template-rows: 0fr;
-}
-
-.nutshell-bubble-arrow {
-    border-bottom-color: var(--secondary);
-}
-
 .nutshell-followup {
     color: var(--secondary);
-    opacity: 1;
+    opacity: 0.5;
 }
 
 .nutshell-expandable .nutshell-expandable-text {
@@ -484,7 +538,7 @@ main>.page {
     flex-direction: column;
     margin-bottom: 2.5vmin;
 
-    scroll-snap-align: start;
+    /* scroll-snap-align: start; */
 }
 
 /* PROJECT TITLE HERE */
@@ -582,7 +636,7 @@ main>.page {
 
 /* INDIVIDUAL IMAGE */
 .clickable-media {
-    scroll-snap-align: start;
+    /* scroll-snap-align: start; */
 
     flex: 0 0 auto;
     height: 40vmin;
@@ -1442,6 +1496,10 @@ main>.page {
 
 .articleBlog>p>a {
     color: var(--primary);
+}
+
+.articleBlog>p>a:hover{
+    color: var(--accent);
 }
 
 .articleBlog>.subheading {

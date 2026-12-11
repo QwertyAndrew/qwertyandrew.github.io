@@ -1,49 +1,11 @@
 /*************************************************************************
 
+█▄░█ █░█ ▀█▀ █▀ █░█ █▀▀ █░░ █░░   █▀▄▀█ █▀█ █▀▄
+█░▀█ █▄█ ░█░ ▄█ █▀█ ██▄ █▄▄ █▄▄   █░▀░█ █▄█ █▄▀
 
-███╗░░██╗██╗░░░██╗████████╗░██████╗██╗░░██╗███████╗██╗░░░░░██╗░░░░░
-████╗░██║██║░░░██║╚══██╔══╝██╔════╝██║░░██║██╔════╝██║░░░░░██║░░░░░
-██╔██╗██║██║░░░██║░░░██║░░░╚█████╗░███████║█████╗░░██║░░░░░██║░░░░░
-██║╚████║██║░░░██║░░░██║░░░░╚═══██╗██╔══██║██╔══╝░░██║░░░░░██║░░░░░
-██║░╚███║╚██████╔╝░░░██║░░░██████╔╝██║░░██║███████╗███████╗███████╗
-╚═╝░░╚══╝░╚═════╝░░░░╚═╝░░░╚═════╝░╚═╝░░╚═╝╚══════╝╚══════╝╚══════╝
-
-v1.0.8 - "Recursive Wikipedia Rabbithole"
-
-( NOTE TO SELF: When updating version, remember to edit... )
-( this js file's "Nutshell.version", include_nutshell.js   )
-( and README.md what translations finished                 )
-( ACTUALLY MAKE A RELEASE ON GITHUB                        )
-
-You know how in Memento, the amnesia guy tattoos reminders on his body?
-That is how I document my code. The following "documentation"
-is for future Nicky to remember what the heck they were doing.
-If you find it helpful, that is a side effect.
+v1.0.9 - Modification from Qwerty
 
 ( ascii art made with https://fsymbols.com/generators/carty/ )
-
-
-=========================
-=== DESIGN PRINCIPLES ===
-=========================
-
-Dead Simple:
-Just put a <script> in the heading and that's it.
-That's why this file even contains the CSS & others' minified libraries
-(This library doesn't even have any dependencies! <3)
-
-Decentralized:
-Nutshell Sections can be re-used across websites & authors!
-
-Backwards Compatible:
-Should work with blogs & writings that *already* exist.
-Uses the standard markup to find sections: <h*>, <p>, etc
-And heck, why not, Wikipedia API integration.
-
-Minimalist:
-don't send me any issues or pull requests for more features
-thx
-
 
 ===================
 === TERMINOLOGY ===
@@ -1121,12 +1083,12 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
         // "I miiiiiiight have to adjust this IF css is no use :/"
         let p = expandable.parentNode || document.body;
         let parentNodeStyle = window.getComputedStyle(p);
-        bubble.style.color = parentNodeStyle.color;
-        bubble.style.fontSize = parentNodeStyle.fontSize;
-        bubble.style.fontStyle = parentNodeStyle.fontStyle;
-        bubble.style.fontWeight = parentNodeStyle.fontWeight;
-        bubble.style.lineHeight = parentNodeStyle.lineHeight;
-        bubble.style.textDecoration = parentNodeStyle.textDecoration;
+        // bubble.style.color = parentNodeStyle.color;
+        // bubble.style.fontSize = parentNodeStyle.fontSize;
+        // bubble.style.fontStyle = parentNodeStyle.fontStyle;
+        // bubble.style.fontWeight = parentNodeStyle.fontWeight;
+        // bubble.style.lineHeight = parentNodeStyle.lineHeight;
+        // bubble.style.textDecoration = parentNodeStyle.textDecoration;
 
         // A speech-bubble arrow, positioned at X of *where you clicked*???
         let arrow = document.createElement("div");
@@ -1188,8 +1150,9 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
         let overflow = document.createElement('div');
         overflow.className = 'nutshell-bubble-overflow';
         overflow.setAttribute("mode", "opening");
-        // "I dont want this"
+        // "I dont want this, instead, maybe the grid-template-rows instead?"
         // overflow.style.height = "0px"; // start closed
+        // overflow.style.gridTemplateRows = "1fr";
         bubble.appendChild(overflow);
 
         // Embed Button
@@ -1235,8 +1198,6 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
         // "Okay, Nicky is using height, but I wonder if I can change it to something else........"
         // Imma try to implement this then https://www.youtube.com/watch?v=B_n4YONte5A
 
-        // "Okay after like an hour i gave up, f### animations for now"
-
         // For "..." loading anim
         let _isSectionLoadedYet = false;
 
@@ -1256,7 +1217,10 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             // "It contains Mode = Opening, maybe I can use that"
 
             // overflow.style.height = section.getBoundingClientRect().height + "px";
+            // The set timeout can be important if you think about it hm
+            // "Okay, animations take too much time and the visual bug went so harr so hell nah"
             // setTimeout(() => { overflow.style.height = "auto"; }, ANIM_TIME);
+            // setTimeout(() => { overflow.style.gridTemplateRows = "1fr";});
 
             // Update followup text
             expandable.updateFollowupText();
@@ -1267,30 +1231,31 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
         });
 
         // While waiting to load, show "..." anim
-        setTimeout(() => {
-            if (!_isSectionLoadedYet) {
+        // "I probably don't need this...?"
+        // setTimeout(() => {
+        //     if (!_isSectionLoadedYet) {
 
-                // Dots: add a dot per second...
-                let dots = document.createElement("p");
-                dots.innerHTML = '...'; // start with 3.
-                // Doing recursive setTimeout instead of "setInterval"
-                // so I don't deal with figuring out how to clear an interval
-                // from the above Promise with a totally different scope:
-                let _addDot = () => {
-                    if (!_isSectionLoadedYet) {
-                        dots.innerHTML += '.';
-                        setTimeout(_addDot, 1000);
-                    }
-                };
-                _addDot();
+        //         // Dots: add a dot per second...
+        //         let dots = document.createElement("p");
+        //         dots.innerHTML = '...'; // start with 3.
+        //         // Doing recursive setTimeout instead of "setInterval"
+        //         // so I don't deal with figuring out how to clear an interval
+        //         // from the above Promise with a totally different scope:
+        //         let _addDot = () => {
+        //             if (!_isSectionLoadedYet) {
+        //                 dots.innerHTML += '.';
+        //                 setTimeout(_addDot, 1000);
+        //             }
+        //         };
+        //         _addDot();
 
-                // Animate to height of the dots
-                section.innerHTML = '';
-                section.appendChild(dots);
-                overflow.style.height = section.getBoundingClientRect().height + "px";
+        //         // Animate to height of the dots
+        //         section.innerHTML = '';
+        //         section.appendChild(dots);
+        //         overflow.style.height = section.getBoundingClientRect().height + "px";
 
-            }
-        }, 10);
+        //     }
+        // }, 10);
 
         /////////////////////////
         // CLOSING //////////////
@@ -1304,7 +1269,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             // bubble.style.top = '-5px';
 
             // Can't start an animation from "auto", so set height to current height
-            // Nope, not this
+            // Nope, not this, but maybe 0fr again?
             // overflow.style.height = overflow.getBoundingClientRect().height + "px";
 
             // NOW close it.
@@ -1556,184 +1521,185 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
     HEADERS with link / embed options
     ***************************************************/
 
-    .nutshell-heading{
-        position:relative;
-    }
-    .nutshell-heading-embed{
+    // "Let's see which one won't kill my website"
+    // .nutshell-heading{
+    //     position:relative;
+    // }
+    // .nutshell-heading-embed{
 
-        /* Position at end of heading text */
-        width: 0; /* don't force newline */
-        display: inline-block;
-        position: relative;
-        top:0.14em; left:0;
+    //     /* Position at end of heading text */
+    //     width: 0; /* don't force newline */
+    //     display: inline-block;
+    //     position: relative;
+    //     top:0.14em; left:0;
 
-        /* Button, reveal on hover */
-        opacity:0;
-        cursor: pointer;
-        transition: all 0.1s ease-in-out;
+    //     /* Button, reveal on hover */
+    //     opacity:0;
+    //     cursor: pointer;
+    //     transition: all 0.1s ease-in-out;
 
-    }
-    .nutshell-heading-embed img{
-        width:1em; height:1em;
-        min-width: 1em;
-        min-height: 1em; /* some deal with the devil */
-    }
-    .nutshell-heading:hover .nutshell-heading-embed{
-        left:0.25em;
-        opacity:0.33;
-    }
-    .nutshell-heading:hover .nutshell-heading-embed:hover{
-        opacity:1;
-    }
+    // }
+    // .nutshell-heading-embed img{
+    //     width:1em; height:1em;
+    //     min-width: 1em;
+    //     min-height: 1em; /* some deal with the devil */
+    // }
+    // .nutshell-heading:hover .nutshell-heading-embed{
+    //     left:0.25em;
+    //     opacity:0.33;
+    // }
+    // .nutshell-heading:hover .nutshell-heading-embed:hover{
+    //     opacity:1;
+    // }
 
     /***************************************************
     EXPANDABLE LINKS
     ***************************************************/
 
-    .nutshell-expandable{
+    // .nutshell-expandable{
 
-        /* Boring style to fit parent */
-        color: inherit;
-        text-decoration: none;
-        border-bottom: dotted 1.5px;
+    //     /* Boring style to fit parent */
+    //     color: inherit;
+    //     text-decoration: none;
+    //     border-bottom: dotted 1.5px;
 
-        /* So those balls work */
-        position:relative;
+    //     /* So those balls work */
+    //     position:relative;
 
-        /* Animate opacity on hover */
-        transition: opacity 0.1s ease-in-out;
-        opacity: 1;
+    //     /* Animate opacity on hover */
+    //     transition: opacity 0.1s ease-in-out;
+    //     opacity: 1;
 
-    }
-    .nutshell-expandable:hover{
-        color: inherit;
-        opacity: 0.8;
-    }
-    .nutshell-expandable .nutshell-expandable-text{
-        padding-left: 0.35em; /* Give balls space */
-    }
-    /* The balls! */
-    .nutshell-ball-up, .nutshell-ball-down{
+    // }
+    // .nutshell-expandable:hover{
+    //     color: inherit;
+    //     opacity: 0.8;
+    // }
+    // .nutshell-expandable .nutshell-expandable-text{
+    //     padding-left: 0.35em; /* Give balls space */
+    // }
+    // /* The balls! */
+    // .nutshell-ball-up, .nutshell-ball-down{
 
-        /* Placed to the left */
-        position: absolute;
-        display: inline-block;
-        left: 1px;
+    //     /* Placed to the left */
+    //     position: absolute;
+    //     display: inline-block;
+    //     left: 1px;
 
-        /* They're balls */
-        width: 0.15em;
-        height: 0.15em;
-        background: #000;
-        border-radius: 1em;
+    //     /* They're balls */
+    //     width: 0.15em;
+    //     height: 0.15em;
+    //     background: #000;
+    //     border-radius: 1em;
 
-        /* Animate moving up & down */
-        transition: top 0.1s ease-in-out;
+    //     /* Animate moving up & down */
+    //     transition: top 0.1s ease-in-out;
 
-    }
-    /* Ball animation! Depends on open/closed, hover */
-    .nutshell-expandable[mode=closed] .nutshell-ball-up{            top:0.4em;  }
-    .nutshell-expandable[mode=closed] .nutshell-ball-down{          top:0.7em;  }
-    .nutshell-expandable[mode=closed]:hover .nutshell-ball-up{      top:0.2em;  }
-    .nutshell-expandable[mode=closed]:hover .nutshell-ball-down{    top:0.9em;  }
-    .nutshell-expandable[mode=open] .nutshell-ball-up{              top:0.4em;  }
-    .nutshell-expandable[mode=open] .nutshell-ball-down{            top:0.7em;  }
-    .nutshell-expandable[mode=open]:hover .nutshell-ball-up{        top:0.55em; }
-    .nutshell-expandable[mode=open]:hover .nutshell-ball-down{      top:0.55em; }
+    // }
+    // /* Ball animation! Depends on open/closed, hover */
+    // .nutshell-expandable[mode=closed] .nutshell-ball-up{            top:0.4em;  }
+    // .nutshell-expandable[mode=closed] .nutshell-ball-down{          top:0.7em;  }
+    // .nutshell-expandable[mode=closed]:hover .nutshell-ball-up{      top:0.2em;  }
+    // .nutshell-expandable[mode=closed]:hover .nutshell-ball-down{    top:0.9em;  }
+    // .nutshell-expandable[mode=open] .nutshell-ball-up{              top:0.4em;  }
+    // .nutshell-expandable[mode=open] .nutshell-ball-down{            top:0.7em;  }
+    // .nutshell-expandable[mode=open]:hover .nutshell-ball-up{        top:0.55em; }
+    // .nutshell-expandable[mode=open]:hover .nutshell-ball-down{      top:0.55em; }
 
     /* Followup! */
-    .nutshell-followup{
-        opacity:0.33;
-    }
+    // .nutshell-followup{
+    //     opacity:0.1;
+    // }
 
     /***************************************************
     BUBBLES:
     ***************************************************/
 
-    .nutshell-bubble{
+    // .nutshell-bubble{
 
-        /* Gon' stretch out */
-        display: inline-block;
-        width: 100%;
+    //     /* Gon' stretch out */
+    //     display: inline-block;
+    //     width: 100%;
 
-        /* It's nice & speech-bubble-lookin' */
-        border: 1px solid black;
-        /*border: 1px solid #ddd;*/
-        border-radius: 20px;
+    //     /* It's nice & speech-bubble-lookin' */
+    //     border: 1px solid black;
+    //     /*border: 1px solid #ddd;*/
+    //     border-radius: 20px;
 
-        /* For the speech-bubble arrow */
-        position: relative;
-        margin-top: 22px;
+    //     /* For the speech-bubble arrow */
+    //     position: relative;
+    //     margin-top: 22px;
 
-        /* For subtle move up & down */
-        position: relative;
-        top: 0;
-        transition: top 0.3s linear;
+    //     /* For subtle move up & down */
+    //     position: relative;
+    //     top: 0;
+    //     transition: top 0.3s linear;
 
-    }
+    // }
 
-    /* Arrow outline */
-    .nutshell-bubble-arrow{
-        width: 0;
-        height: 0;
-        border-left: 20px solid transparent;
-        border-right: 20px solid transparent;
-        border-bottom: 20px solid #000;
-        /*border-bottom: 20px solid #ddd;*/
-        position: absolute;
-        top: -20px;
-        pointer-events: none; /* don't block clicking */
-        --arrow-background: #fff; /* css var */
-    }
+    // /* Arrow outline */
+    // .nutshell-bubble-arrow{
+    //     width: 0;
+    //     height: 0;
+    //     border-left: 20px solid transparent;
+    //     border-right: 20px solid transparent;
+    //     border-bottom: 20px solid #000;
+    //     /*border-bottom: 20px solid #ddd;*/
+    //     position: absolute;
+    //     top: -20px;
+    //     pointer-events: none; /* don't block clicking */
+    //     --arrow-background: #fff; /* css var */
+    // }
 
     /* Arrow white */
-    .nutshell-bubble-arrow::after{
-        content: "";
-        width: 0;
-        height: 0;
-        border-left: 20px solid transparent;
-        border-right: 20px solid transparent;
-        border-bottom: 20px solid #fff; /* fallback */
-        border-bottom: 20px solid var(--arrow-background); /* css var */
-        position: absolute;
-        top: 1.5px;
-        left: -20px;
-        pointer-events: none; /* don't block clicking */
-    }
-
+    // .nutshell-bubble-arrow::after{
+    //     content: "";
+    //     width: 0;
+    //     height: 0;
+    //     border-left: 20px solid transparent;
+    //     border-right: 20px solid transparent;
+    //     border-bottom: 20px solid #fff; /* fallback */
+    //     border-bottom: 20px solid var(--arrow-background); /* css var */
+    //     position: absolute;
+    //     top: 1.5px;
+    //     left: -20px;
+    //     pointer-events: none; /* don't block clicking */
+    // }
+    // i will remove this
     /* Overflow: contains the head/section/food */
-    .nutshell-bubble-overflow{
-        overflow: hidden;
-    }
-    .nutshell-bubble-overflow[mode=opening]{
-        transition: height 0.3s ease-out; /* Snap to open */
-    }
-    .nutshell-bubble-overflow[mode=closing]{
-        transition: height 0.3s ease-in; /* Snap to close */
-    }
+    // .nutshell-bubble-overflow{
+    //     overflow: hidden;
+    // }
+    // .nutshell-bubble-overflow[mode=opening]{
+    //     transition: height 0.3s ease-out; /* Snap to open */
+    // }
+    // .nutshell-bubble-overflow[mode=closing]{
+    //     transition: height 0.3s ease-in; /* Snap to close */
+    // }
 
-    /* Head: Embed Button, show on hover */
-    .nutshell-bubble-overflow-embed-button{
-        position: absolute;
-        top:5px; right:10px;
-        width:1em; height:1em;
-        opacity:0;
-        transition: all 0.1s ease-in-out;
-        cursor:pointer;
-    }
-    .nutshell-bubble-overflow-embed-button img{
-        width:1em; height:1em;
-    }
-    .nutshell-bubble-overflow:hover > .nutshell-bubble-overflow-embed-button{
-        right: 5px;
-        opacity: 0.33;
-    }
-    .nutshell-bubble-overflow:hover > .nutshell-bubble-overflow-embed-button:hover{
-        opacity: 1.0;
-    }
-    /* NO EMBEDDING IF IT'S A PREVIEW INSIDE EMBED MODAL */
-    .nutshell-embed-modal .nutshell-bubble-overflow-embed-button{
-        display:none;
-    }
+    // /* Head: Embed Button, show on hover */
+    // .nutshell-bubble-overflow-embed-button{
+    //     position: absolute;
+    //     top:5px; right:10px;
+    //     width:1em; height:1em;
+    //     opacity:0;
+    //     transition: all 0.1s ease-in-out;
+    //     cursor:pointer;
+    // }
+    // .nutshell-bubble-overflow-embed-button img{
+    //     width:1em; height:1em;
+    // }
+    // .nutshell-bubble-overflow:hover > .nutshell-bubble-overflow-embed-button{
+    //     right: 5px;
+    //     opacity: 0.33;
+    // }
+    // .nutshell-bubble-overflow:hover > .nutshell-bubble-overflow-embed-button:hover{
+    //     opacity: 1.0;
+    // }
+    // /* NO EMBEDDING IF IT'S A PREVIEW INSIDE EMBED MODAL */
+    // .nutshell-embed-modal .nutshell-bubble-overflow-embed-button{
+    //     display:none;
+    // }
 
     /* Section */
     .nutshell-bubble-overflow-section{
@@ -1826,153 +1792,154 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
     /***************************************************
     EMBED MODAL
     ***************************************************/
+    //    I don't think I need a modal
 
-    .nutshell-embed-modal{
+    // .nutshell-embed-modal{
 
-        /* TAKE UP WHOLE SCREEN */
-        position: fixed;
-        z-index: 99999;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+    //     /* TAKE UP WHOLE SCREEN */
+    //     position: fixed;
+    //     z-index: 99999;
+    //     top: 0;
+    //     left: 0;
+    //     width: 100%;
+    //     height: 100%;
 
-        /* Animate by fade in */
-        transition: opacity 0.3s ease-in-out;
-        opacity: 1;
-    }
-    .nutshell-embed-modal[mode=shown]{  opacity:1; }
-    .nutshell-embed-modal[mode=hidden]{ opacity:0; }
+    //     /* Animate by fade in */
+    //     transition: opacity 0.3s ease-in-out;
+    //     opacity: 1;
+    // }
+    // .nutshell-embed-modal[mode=shown]{  opacity:1; }
+    // .nutshell-embed-modal[mode=hidden]{ opacity:0; }
 
-    /* Background is a big transparent black */
-    #nutshell-embed-modal-bg{
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0,0,0,0.5);
-    }
+    // /* Background is a big transparent black */
+    // #nutshell-embed-modal-bg{
+    //     position: absolute;
+    //     top: 0;
+    //     left: 0;
+    //     width: 100%;
+    //     height: 100%;
+    //     background: rgba(0,0,0,0.5);
+    // }
 
-    /* Bubble is a big white rounded rect */
-    #nutshell-embed-modal-bubble{
+    // /* Bubble is a big white rounded rect */
+    // #nutshell-embed-modal-bubble{
 
-        /* In the middle */
-        position: absolute;
-        margin: auto;
-        top: 0; left: 0; right: 0; bottom: 0;
-        width: 600px;
-        height: 450px;
+    //     /* In the middle */
+    //     position: absolute;
+    //     margin: auto;
+    //     top: 0; left: 0; right: 0; bottom: 0;
+    //     width: 600px;
+    //     height: 450px;
 
-        /* Color & font */
-        background: #fff;
-        color: #000;
-        border-radius: 30px;
-        font-size: 20px;
-        line-height: 1.5em;
+    //     /* Color & font */
+    //     background: #fff;
+    //     color: #000;
+    //     border-radius: 30px;
+    //     font-size: 20px;
+    //     line-height: 1.5em;
 
-        /* Animate by slide up */
-        transition: top 0.3s ease-in-out;
-    }
-    .nutshell-embed-modal[mode=shown] #nutshell-embed-modal-bubble{  top:0;     }
-    .nutshell-embed-modal[mode=hidden] #nutshell-embed-modal-bubble{ top:100px; }
+    //     /* Animate by slide up */
+    //     transition: top 0.3s ease-in-out;
+    // }
+    // .nutshell-embed-modal[mode=shown] #nutshell-embed-modal-bubble{  top:0;     }
+    // .nutshell-embed-modal[mode=hidden] #nutshell-embed-modal-bubble{ top:100px; }
 
-    /* Close button */
-    #nutshell-embed-modal-close{
+    // /* Close button */
+    // #nutshell-embed-modal-close{
 
-        /* Top right button */
-        z-index: 999;
-        position: absolute;
-        top: 5px; right: 10px;
-        cursor: pointer;
+    //     /* Top right button */
+    //     z-index: 999;
+    //     position: absolute;
+    //     top: 5px; right: 10px;
+    //     cursor: pointer;
 
-        /* Just a times sign */
-        font-size: 40px;
-        /*font-weight: 100;*/
-        height: 40px;
+    //     /* Just a times sign */
+    //     font-size: 40px;
+    //     /*font-weight: 100;*/
+    //     height: 40px;
 
-        /* Anim */
-        opacity: 0.25;
-        transition: opacity 0.1s ease-in-out;
+    //     /* Anim */
+    //     opacity: 0.25;
+    //     transition: opacity 0.1s ease-in-out;
 
-    }
-    #nutshell-embed-modal-close:hover{
-        opacity:1;
-    }
+    // }
+    // #nutshell-embed-modal-close:hover{
+    //     opacity:1;
+    // }
 
-    /* Can scroll inside! */
-    #nutshell-embed-modal-overflow{
-        overflow-x: visible;
-        overflow-y: scroll;
-        padding: 15px 30px;
-        width: calc(100% - 60px);
-        height: calc(100% - 30px);
-    }
+    // /* Can scroll inside! */
+    // #nutshell-embed-modal-overflow{
+    //     overflow-x: visible;
+    //     overflow-y: scroll;
+    //     padding: 15px 30px;
+    //     width: calc(100% - 60px);
+    //     height: calc(100% - 30px);
+    // }
 
-    /* The "inputs" in the modal should look code-like */
-    #nutshell-embed-modal-bubble input{
-        width: 100%;
-        font-size: 14px;
-        font-family: monospace;
-    }
+    // /* The "inputs" in the modal should look code-like */
+    // #nutshell-embed-modal-bubble input{
+    //     width: 100%;
+    //     font-size: 14px;
+    //     font-family: monospace;
+    // }
 
-    /* Learn More */
-    #nutshell-embed-p4{
-        font-size: 0.7em;
-        line-height: 0em;
-        text-align: center;
-        margin-top: 3em;
-    }
+    // /* Learn More */
+    // #nutshell-embed-p4{
+    //     font-size: 0.7em;
+    //     line-height: 0em;
+    //     text-align: center;
+    //     margin-top: 3em;
+    // }
 
     /***************************************************
     CLOSE ALL NUTSHELLS
     ***************************************************/
 
-    #nutshell-close-all{
+    // #nutshell-close-all{
 
-        /* Top-right */
-        position: fixed;
-        top: 0; right: 0;
+    //     /* Top-right */
+    //     position: fixed;
+    //     top: 0; right: 0;
 
-        /* Fades in & out */
-        transition: opacity 0.9s ease-in-out;
-        opacity: 0;
-        text-align: right;
-        cursor: pointer;
+    //     /* Fades in & out */
+    //     transition: opacity 0.9s ease-in-out;
+    //     opacity: 0;
+    //     text-align: right;
+    //     cursor: pointer;
 
-        /* Little text */
-        font-size: 0.7em;
-        line-height: 1.2em;
+    //     /* Little text */
+    //     font-size: 0.7em;
+    //     line-height: 1.2em;
 
-        /* Rounded corner */
-        /*background: inherit;*/
-        background: #fff;
-        padding: 0.7em;
-        border-radius: 0 0 0 1em;
+    //     /* Rounded corner */
+    //     /*background: inherit;*/
+    //     background: #fff;
+    //     padding: 0.7em;
+    //     border-radius: 0 0 0 1em;
 
-    }
-    #nutshell-close-all[show=yes]{
-        opacity:1;
-    }
-    #nutshell-close-all[show=no]{
-        opacity:0;
-    }
+    // }
+    // #nutshell-close-all[show=yes]{
+    //     opacity:1;
+    // }
+    // #nutshell-close-all[show=no]{
+    //     opacity:0;
+    // }
 
     `;
 
     // I give up on hoping that CSS will be rendered
     // consistently across browsers.
-    Nutshell.firefoxStyle = `
-        /* Ball animation! Depends on open/closed, hover */
-        .nutshell-expandable[mode=closed] .nutshell-ball-up{            top:0.2em;  }
-        .nutshell-expandable[mode=closed] .nutshell-ball-down{          top:0.5em;  }
-        .nutshell-expandable[mode=closed]:hover .nutshell-ball-up{      top:0.0em;  }
-        .nutshell-expandable[mode=closed]:hover .nutshell-ball-down{    top:0.7em;  }
-        .nutshell-expandable[mode=open] .nutshell-ball-up{              top:0.2em;  }
-        .nutshell-expandable[mode=open] .nutshell-ball-down{            top:0.5em;  }
-        .nutshell-expandable[mode=open]:hover .nutshell-ball-up{        top:0.35em; }
-        .nutshell-expandable[mode=open]:hover .nutshell-ball-down{      top:0.35em; }
-    `;
+    // Nutshell.firefoxStyle = `
+    //     /* Ball animation! Depends on open/closed, hover */
+    //     .nutshell-expandable[mode=closed] .nutshell-ball-up{            top:0.2em;  }
+    //     .nutshell-expandable[mode=closed] .nutshell-ball-down{          top:0.5em;  }
+    //     .nutshell-expandable[mode=closed]:hover .nutshell-ball-up{      top:0.0em;  }
+    //     .nutshell-expandable[mode=closed]:hover .nutshell-ball-down{    top:0.7em;  }
+    //     .nutshell-expandable[mode=open] .nutshell-ball-up{              top:0.2em;  }
+    //     .nutshell-expandable[mode=open] .nutshell-ball-down{            top:0.5em;  }
+    //     .nutshell-expandable[mode=open]:hover .nutshell-ball-up{        top:0.35em; }
+    //     .nutshell-expandable[mode=open]:hover .nutshell-ball-down{      top:0.35em; }
+    // `;
 
 
     // Add the above styles, and any custom the user may have added!
