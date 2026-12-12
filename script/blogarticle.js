@@ -122,7 +122,7 @@ function calculateReadingTime() {
     const content = article.cloneNode(true);
 
     content.querySelectorAll(
-        ".title, .articleMeta, footer, script, style"
+        ".title, .articleMeta, footer, script, style, h3"
     ).forEach(element => element.remove());
 
     // Count the words in the remaining article.
@@ -164,10 +164,10 @@ function generateBlogFooter() {
 
     // Blog link
     const link = document.createElement("a");
-    link.href = "../blog.html";
-    link.textContent = "Blog";
+    link.href = "../fieldnotes.html";
+    link.textContent = "Fieldnotes";
 
-    paragraph.append(link, ", if you want.");
+    paragraph.append(link, ", or look around!");
 
     // Assemble footer
     footer.append(heading, paragraph);

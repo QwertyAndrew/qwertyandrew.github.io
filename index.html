@@ -7,7 +7,8 @@
 
     <!-- Basic metadata -->
     <title>QA's Creative Works</title>
-    <meta name="description" content="A collection of super swag things I've made, such as 3D art, music, games, photography, and silly websites." />
+    <meta name="description"
+        content="A collection of super swag things I've made, such as 3D art, music, games, photography, and silly websites." />
 
     <!-- Open Graph: Discord, Facebook, LinkedIn, etc. -->
     <meta property="og:type" content="website" />
@@ -15,7 +16,8 @@
     <!-- Blog's title, change this -->
     <meta property="og:title" content="QA's Creative Works" />
 
-    <meta property="og:description" content="A collection of super swag things I've made, such as 3D art, music, games, photography, and silly websites." />
+    <meta property="og:description"
+        content="A collection of super swag things I've made, such as 3D art, music, games, photography, and silly websites." />
     <meta property="og:image" content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview.png" />
     <meta property="og:url" content="https://qwertyandrew.github.io/" />
 
@@ -25,13 +27,20 @@
     <!-- Twitter / X card metadata -->
     <!-- Blog's title, change this -->
     <meta name="twitter:title" content="QA's Creative Works" />
-    
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:description" content="A collection of super swag things I've made, such as 3D art, music, games, photography, and silly websites." />
+    <meta name="twitter:description"
+        content="A collection of super swag things I've made, such as 3D art, music, games, photography, and silly websites." />
     <meta name="twitter:image" content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview.png" />
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="../style.css" />
+
+    <!-- FAVICON -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/misc/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/misc/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/misc/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/images/misc/favicon_io/site.webmanifest">
 </head>
 
 <body>
@@ -45,9 +54,7 @@
         <ul>
             <li>
                 <a href="#art" class="nav-link active">
-                    <div class="nav-link-indicator">
-                        <div class="nav-link-line"></div>
-                    </div>
+                    <div class="nav-link-indicator active"></div>
                     Works
                 </a>
 
@@ -86,9 +93,9 @@
             </li>
 
             <li>
-                <a href="blog.html" class="nav-link">
+                <a href="fieldnotes.html" class="nav-link">
                     <div class="nav-link-indicator"></div>
-                    Blog
+                    Fieldnotes
                 </a>
             </li>
 
@@ -100,44 +107,56 @@
             </li>
         </ul>
 
+        <footer class="nav-footer">
+            <a href="mailto:anhlequang04@gmail.com" class="mail">
+                anhlequang04@gmail.com
+            </a>
+
+            <div class="socials-container">
+                <a href="https://github.com/QwertyAndrew" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="assets/images/misc/github.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/in/le-q-034230240/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+                    <img src="assets/images/misc/linkedin.svg" alt="">
+                </a>
+
+                <a href="https://bsky.app/profile/qwertyandrew.bsky.social" target="_blank" rel="noopener noreferrer"
+                    aria-label="Bluesky">
+                    <img src="assets/images/misc/bsky.svg" alt="">
+                </a>
+
+                <a href="https://soundcloud.com/qwertyandrew" target="_blank" rel="noopener noreferrer"
+                    aria-label="SoundCloud">
+                    <img src="assets/images/misc/soundcloud.svg" alt="">
+                </a>
+            </div>
+        </footer>
+
         <img class="navBGImage" alt="" />
         <div class="line"></div>
     </nav>
 
     <main>
         <section id="art" class="page active">
-            <div class="art-gallery gallery"></div>
-
-            <article class="detailed"> <!-- active or not -->
-                <button class="detailed-close" aria-label="Close image">
-                    X
-                </button>
-                <div class="content-container">
-                    <div class="media-container"></div>
-
-                    <div class="text-group">
-                        <h1></h1>
-                        <p></p>
-                    </div>
-                </div>
-            </article>
+            <!-- Projects will be generated here -->
+            <div id="art-projects-container"></div>
         </section>
 
         <section id="photos" class="page">
-            <div class="photos-gallery gallery"></div>
-            <article class="detailed"> <!-- active or not -->
-                <button class="detailed-close" aria-label="Close image">
-                    X
-                </button>
-                <div class="content-container">
-                    <div class="media-container"></div>
+            <!-- same with this one -->
+            <div id="photo-projects-container"></div>
+        </section>
 
-                    <div class="text-group">
-                        <h1></h1>
-                        <p></p>
-                    </div>
-                </div>
-            </article>
+        <section id="games" class="page">
+            <!-- same with this one -->
+            <div id="game-projects-container"></div>
+        </section>
+
+        <section id="websites" class="page">
+            <!-- same with this one -->
+            <div id="website-projects-container"></div>
         </section>
 
         <section id="music" class="page">
@@ -198,25 +217,26 @@
                 </div>
             </div>
         </section>
-
-        <section id="games" class="page">
-            <div class="games-gallery gallery">
-
-            </div>
-        </section>
-
-        <section id="websites" class="page">
-            <div class="websites-gallery gallery">
-
-            </div>
-        </section>
     </main>
+
+    <!-- FULLSCREEN MEDIA VIEWER -->
+    <dialog id="media-lightbox">
+
+        <button class="lightbox-close" aria-label="Close viewer">
+            &times;
+        </button>
+
+        <div class="lightbox-content">
+            <!-- Image or video gets inserted here -->
+        </div>
+
+    </dialog>
 
     <script src="script/indexnavigation.js"></script>
     <script src="script/mobilenavigation.js"></script>
-    <script src="script/gallery.js"></script>
     <script src="script/music.js"></script>
-    <script src="script/gameweb.js"></script>
+    <script src="script/projectfetching.js"></script>
+    <script src="script/projectlightbox.js"></script>
 </body>
 
 </html>

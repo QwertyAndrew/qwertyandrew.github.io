@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Basic metadata -->
+    <title>Recreating Command Wolf / QA's Fieldnotes</title>
+    <meta name="description"
+        content="A devlog where I explained how I model, texture, rig, and animate a robot wolf in Blender." />
+
+    <!-- Open Graph: Discord, Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="article" />
+
+    <!-- Blog's title, change this -->
+    <meta property="og:title" content="Recreating Command Wolf" />
+
+    <meta property="og:description"
+        content="A devlog where I explained how I model, texture, rig, and animate a robot wolf in Blender." />
+    <meta property="og:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-commandwolf.png" />
+    <meta property="og:url" content="https://qwertyandrew.github.io/fieldnotes/commandwolf.html" />
+
+    <!-- Don't change this -->
+    <meta property="og:site_name" content="QA's Portfolio" />
+
+    <!-- Twitter / X card metadata -->
+    <!-- Blog's title, change this -->
+    <meta name="twitter:title" content="Recreating Command Wolf" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description"
+        content="A devlog where I explained how I model, texture, rig, and animate a robot wolf in Blender." />
+    <meta name="twitter:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-commandwolf.png" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../style.css" />
+    
+    <!-- FAVICON -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/misc/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/misc/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/misc/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="../assets/images/misc/favicon_io/site.webmanifest">
+</head>
+
+<body>
+    <!-- For mobile layout -->
+    <button class="menu-button" aria-label="Open navigation">
+        <img src="../assets/images/icons/menu.svg" alt="">
+    </button>
+    <!-- Navigation bar on the left -->
+    <nav>
+        <ul>
+            <li>
+                <a href="../index.html" class="nav-link">
+                    <div class="nav-link-indicator">
+                        <div class="nav-link-line"></div>
+                    </div>
+                    Works
+                </a>
+            </li>
+
+            <li>
+                <a href="../fieldnotes.html" class="nav-link active">
+                    <div class="nav-link-indicator active"></div>
+                    Fieldnotes
+                </a>
+
+                <ul class="nav-submenu">
+                    <!-- LEAVE THIS EMPTY -->
+                </ul>
+            </li>
+
+            <li>
+                <a href="../about.html" class="nav-link">
+                    <div class="nav-link-indicator"></div>
+                    About
+                </a>
+            </li>
+        </ul>
+
+        <footer class="nav-footer">
+            <a href="mailto:anhlequang04@gmail.com" class="mail">
+                anhlequang04@gmail.com
+            </a>
+
+            <div class="socials-container">
+                <a href="https://github.com/QwertyAndrew" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="../assets/images/misc/github.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/in/le-q-034230240/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+                    <img src="../assets/images/misc/linkedin.svg" alt="">
+                </a>
+
+                <a href="https://bsky.app/profile/qwertyandrew.bsky.social" target="_blank" rel="noopener noreferrer"
+                    aria-label="Bluesky">
+                    <img src="../assets/images/misc/bsky.svg" alt="">
+                </a>
+
+                <a href="https://soundcloud.com/qwertyandrew" target="_blank" rel="noopener noreferrer"
+                    aria-label="SoundCloud">
+                    <img src="../assets/images/misc/soundcloud.svg" alt="">
+                </a>
+            </div>
+        </footer>
+
+        <img class="navBGImage" alt="">
+        <div class="line"></div>
+    </nav>
+
+    <main class="articleBlog">
+        <!-- Mandatory, do not change the below -->
+        <h1 class="title"></h1>
+        <div class="articleMeta">
+            <ul class="tagContainer"></ul>
+            <div class="blogInfo">
+                <time></time>
+                <div class="dotDivider"></div>
+                <span class="readingTime"></span>
+            </div>
+        </div>
+        <!-- Mandatory, do not change the above -->
+
+        <h2 class="subheading">Introduction</h2>
+        <p>
+            Modelling is something I always want to tackle, but I never tried to model properly before. I don't know
+            where to start. I like mech stuff, why not try modeling a mech?
+            According to Chris, a strong portfolio requires PBR assets that have gone through the <a
+                href="#nutshell_pbrPipeline">:pipeline</a> in
+            Game Development. So that's the plan, I will try to model, texture, and rig a robot. Some additional
+            challenge I could take is making the model <a href="#nutshell_lowPolyReason">:low-poly</a>. And another
+            extra challenge is animation, however, I don't want to go for that route just yet.
+        </p>
+
+        <h3>:x nutshell_pbrPipeline</h3>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/3dpipeline.webp"
+                alt="A graphic showcasing how the 3D Pipeline should look like in Game Development">
+            <figcaption>
+                [ Figure created by me showing 8 steps of the 3D modelling pipeline, on Figma ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_lowPolyReason</h3>
+        <p>
+            The reason why is low-poly is actually harder than high-poly models. We can add extra details easily to an
+            object, but having a limit on the polygon
+            count, that is hard! How I would add details, without adding extra polygons?
+        </p>
+
+        <h2 class="subheading">Preparation</h2>
+
+        <p>
+            I need to know what I want to model. I looked into "Zone of the Enders" and "Bakugan" for inspiration, and
+            decided to model Zoids as the main mech.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/zoidref.webp"
+                alt="Screenshot of my reference board of 3 mechs in Zoids VS Series">
+            <figcaption>
+                [ Screenshot of my reference board of 3 mechs in Zoids VS Series ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I also gather other form of media, and put them in a <a href="#nutshell_moodboarding">:moodboard</a>.
+        </p>
+
+        <h3>:x nutshell_moodboarding</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/extraref.webp"
+                alt="Screenshot of my moodboard, referencing other medias: Bakugan, Digimon, Ninjago, MP3 players, and Playdate design">
+            <figcaption>
+                [ Screenshot of my moodboard, referencing other medias: Bakugan, Digimon, Ninjago, MP3 players, and
+                Playdate design ]
+            </figcaption>
+        </figure>
+        <p>
+            This helps me to <b>inspired</b> and <b>evoke a feeling</b>, not necessary something I must follow.
+        </p>
+
+        <h2 class="subheading">Blockout</h2>
+
+        <p>
+            <b>Command Wolf</b> is cool, that's the main mech I want to model! I start with a <a
+                href="#nutshell_refboard">:reference
+                board</a> and then
+            start blocking out.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/blockout.webp"
+                alt="Multiple screenshots of the Blockout version 1.1 in Blender">
+            <figcaption>
+                [ Multiple screenshots of the Blockout version 1.1 in Blender ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Before going straight to modelling, I want to ask for <a href="#nutshell_blockoutFeedback">:feedback on the
+                current blockout</a> so far. I also asked other users that aren't in the art/game-related fields (music
+            producers, gamers, students,
+            etc...). They liked the blockout so far, and they can't wait for the final model!
+            <a href="#nutshell_mechsHead">:Additional note from the mech's head.</a>
+        </p>
+
+        <h3>:x nutshell_refboard</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/commandwolfRef.webp"
+                alt="Screenshot of Command Wolf Mech reference board">
+            <figcaption>
+                [ Screenshot of Command Wolf Mech reference board ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_blockoutFeedback</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/feedback1.webp"
+                alt="Screenshot of a feedback from a 2D artist Archai">
+            <figcaption>
+                [ Screenshot of a feedback from a 2D artist "Archai" ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/feedback2.webp"
+                alt="Screenshot from Indigo's feedback, a game student in Breda University of Applied Sciences">
+            <figcaption>
+                [ Screenshot from Indigo's feedback, a game student in Breda University of Applied Sciences ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_mechsHead</h3>
+        <p>
+            I found it confusing, I don't understand why the head is too small, and I also don't understand how it
+            works. I looked back at the original model, and I found out that there are roughly 2 main parts. But in
+            terms of movements, I found out the head can only move up and down, not left and right. So, my
+            assumption is that the torso can be flexible like this part highlighted below, where it acts like an
+            accordion:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/torsoanalysis.webp"
+                alt="Screenshot of the original model with annotation, highlighting the torso">
+            <figcaption>
+                [ Screenshot of the original model with annotation, highlighting the torso ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I do know that assumption isn't the greatest way to validate, so to know how this mech works, I looked
+            up the anime itself where Command Wolf is presents, aaaand as you can see:
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/anime.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showing how Command Wolf moves in the anime <a
+                    href="https://archive.org/details/zoids-chaotic-century-s-01e-03/Zoids+Chaotic+Century+-+S01e05.mp4"
+                    target="_blank" rel="noopener noreferrer">"Zoids:
+                    Chaotic Century", season 1 episode 5</a> ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I found out that the mech's head can only rotate up and down, the reason why it can look left and right
+            is based on it's posture, or leg rotations!
+            <br><br>
+            I will keep this in mind while modelling the mech.
+        </p>
+
+        <h2 class="subheading">Modelling</h2>
+
+        <p>
+            This is a solid mesh, not an organic-like mesh, so I can use <b>hard surface modelling</b> techniques. I
+            applied the feedback I got to my model first, and then start modelling.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/modelstart.webp"
+                alt="Image showcasing the solid render and wireframe render of the legs">
+            <figcaption>
+                [ Image showcasing the solid render and wireframe render of the legs ]
+            </figcaption>
+        </figure>
+
+        <p>
+            The torso seems to be the most complicated one. I
+            separated the reference model I found online, and I found out the torso consist of 2-3 main parts. There are
+            also
+            "clamping" parts too, which I didn't know about it before.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/torsortesting.webp"
+                alt="Screenshot of the main model's torso, with 3 parts highlighted">
+            <figcaption>
+                [ Screenshot of the main model's torso, with 3 parts highlighted ]
+            </figcaption>
+        </figure>
+
+        <p>
+            As for the teeth, it is not too hard, but I had to <b>adjust the bottom jaw to be smaller than the top
+                area</b>, so that the front teeth can be shown more. For the tubes, I can use Curve Object, and that
+            should be it!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/finalModelling.webp"
+                alt="Screenshot of the final mech's model">
+            <figcaption>
+                [ Screenshot of the final mech's model ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Texturing</h2>
+        <p>
+            I did learned about <a href="#nutshell_gradientTexturing">:Gradient texturing</a> but never tried to
+            implement them, so I could give
+            that a go as my main way on
+            texturing!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/texturingtest.webp"
+                alt="Screenshot of my Blender file, gradient texturing is still work in progress">
+            <figcaption>
+                [ Screenshot of my Blender file, gradient texturing is still work in progress ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/finaltexturing.webp"
+                alt="Final render with gradient texture applied to Command Wolf, additional pipe added for the leg, front view and back view">
+            <figcaption>
+                [ Final render with gradient texture applied to Command Wolf, additional pipe added for the leg, front
+                view and back view ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Additional small patches include adding pipes for the legs, and fixed the topology for the ears, just a
+            teeny
+            bit.
+        </p>
+
+        <h3>:x nutshell_gradientTexturing</h3>
+        <p>
+            First, I want to do a solid color texturing just for better visualization on what I should color. Then,
+            a quick research on the internet and I found 2 resources, one is a <a
+                href="https://itch.io/fieldnotes/797457/optimization-of-3d-texturing-for-mobile-games-definition-of-the-gradient-texturing-process-and-analysis-of-its-efficiency-and-performance-in-engine"
+                target="_blank" rel="noopener noreferrer">document
+                on gradient texturing</a>, and also a <a href="https://youtu.be/9ITJgW9hVrE?si=EixeqfhoLtvXa3L2"
+                target="_blank" rel="noopener noreferrer">video
+                showing how to do it</a>. For getting the texture atlas, I found this <a
+                href="https://milkandbanana.itch.io/gradient-color-pallete" target="_blank"
+                rel="noopener noreferrer">free gradient color palette</a>.
+            with!
+        </p>
+
+        <h2 class="subheading">Rigging</h2>
+
+        <p>
+            Man made horror beyond my comprehension, <a href="#nutshell_riggingHard">:rigging is hard</a>. I started
+            with the torso first, and then the right side of the mech. Then, I applied the symmetry function
+            from the right to the left and this is what I got!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/riggingtest.webp"
+                alt="Screenshot of the final rig set up for the mech">
+            <figcaption>
+                [ Screenshot of the final rig set up for the mech ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I use Parent to Bone method, apply this to all parts of the model, and done. Let's do a posing test.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/posetestrender.webp"
+                alt="Render of Command Wolf posing to the camera">
+            <figcaption>
+                [ Render of Command Wolf posing to the camera ]
+            </figcaption>
+        </figure>
+
+        <p>
+            This is not worth the experience, as adjusting individual bones are very tedious. Luckily, to solve this
+            issue, I need to implement a
+            <b>Control system</b>.
+        </p>
+
+        <h3>:x nutshell_riggingHard</h3>
+        <p>
+            I'm glad that I found this <a href="https://www.youtube.com/watch?v=3RSwjZLClRc" target="_blank"
+                rel="noopener noreferrer">amazing video from
+                Doodley</a> tho, he explained rigging for casual people who aren't in the 3D fields. This video alone
+            helped me a lot on understanding how complex rigs in animated movies and video games work! I also found <a
+                href="https://www.youtube.com/watch?v=DDeB4tDVCGY" target="_blank" rel="noopener noreferrer">a video on
+                rigging</a> in practice using Blender,
+            learning the theory first helped with understanding the video too! Based on the video, I used <b>Rigid
+                Rigging method</b> from Joey for my mech. It's a robot, not an organic character, therefore there's no
+            need in weight painting.
+        </p>
+
+        <h2 class="subheading">Controls</h2>
+
+        <p>
+            So, my goal is to make the rig <b>artist-friendly</b>, if I send this to an artist, they should know how to
+            use the rig by interacting around.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/IKworking.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video of me playing with the rig, the IK bones are now replaced with shapes ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/turretworking.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video of me playing with the rig, now with working Turret ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I want to try this new rig to see if I can pose better and easier. And good news! It
+            is <b>MUCH easier to pose</b> with this set up now, I created this pose in less than 15 minutes, while for
+            the previous pose took me an hour.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/posingtest2.webp"
+                alt="Screenshot of the wolf's new pose using the new rig set up">
+            <figcaption>
+                [ Screenshot of the wolf's new pose using the new rig set up ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Animating</h2>
+
+        <p>
+            Since this is a dog/wolf, or a quadruple, <a href="#nutshell_quadRun">:I checked for reference and learned
+                how they run.</a>
+            <br><br>
+            Firstly, I created the main keyframes, and it looks like this:
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/mainkf.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the main keyframes ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Then I contract all keyframes, so that the movement can be a bit faster. I also add additional small
+            animation for the exhaust, and making the head stabilized. To make the animation more natural, I apply
+            "noise" to the keyframes, by giving individual keys an offset:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/noiseinanimation.webp"
+                alt="Screenshot of the keyframes with noise offsets">
+            <figcaption>
+                [ Screenshot of the keyframes with noise offsets ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/runningraw.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the final animation ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_quadRun</h3>
+        <p>
+            Based on <a href="https://www.youtube.com/watch?v=DmGlaKeLBVY" target="_blank"
+                rel="noopener noreferrer">this video on how to animate an animal run
+                cycle</a>, I learned that there are 5-6 main stage of the animation.
+            <br><br>
+            <b>Contact, or Extension:</b> Front legs stretched forward, back legs stretched backward. Body is fully
+            extended.
+            <br><br>
+            <b>Going down:</b> The front legs begin absorbing impact. Spine compresses slightly downward.
+            <br><br>
+            <b>Passing:</b> Back legs move under the body. Front legs pull backward. Body starts lifting again.
+            <br><br>
+            <b>Full contraction:</b> All legs tucked closer beneath the body. <i>Apparently this is the “coiled spring”
+                pose, the back legs about to touch the ground.</i>
+            <br><br>
+            <b>Leap:</b> The wolf fully off the ground. Spine extends again. Front legs reaching forward/backward, while
+            the back legs pushing up.
+        </p>
+
+        <h2 class="subheading">Iteration</h2>
+
+        <p>
+            For the texture, I gathered lots of feedback, to which the majority going for the <a
+                href="#nutshell_feedbackOnColor">:warm color</a>. But in
+            the end, it's about the <b>context</b>. Based on these feedback, I iterated the coloring a bit so it follows
+            the <b>60/30/10 rule</b>, suggested by
+            my assessor. I even attempted to try <b>Non-Photorealism-Render</b> style.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/newshaderanimation.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the final animation with NPR shader ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_feedbackOnColor</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/commandwolf/feedbackontexturing.webp"
+                alt="Collage of screenshots, feedback from multiple people in different Discord server">
+            <figcaption>
+                [ Collage of screenshots, feedback from multiple people in different Discord server ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Environment</h2>
+
+        <p>
+            Right now the wolf is running in a void, I want to add some <a
+                href="#nutshell_environmentReason">:environments</a>.
+            The environment must move from right to left. I have combined all assets I have placed, into one object
+            where I can animate it. I tried using <a href="#nutshell_emptyDidNotWork">:empty</a> but it did not work.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/movingenvironment.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing how the environment moves in Blender ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Despite that the background will move fast, I still make sure the environment has the same shader
+            style as the wolf, using NPR, Posterizing, and Grease Pencil. <i>I am not sure if this necessary or not</i>,
+            so this is just for consistency sake.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/shadertoenvironment.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showing how I implement the same NPR shader to the entire environment ]
+            </figcaption>
+        </figure>
+
+        <p>
+            For the sky, I can't use a realistic skybox. I will keep the lighting but change the sky, by implementing a
+            <b>flat plane</b>.
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/skyboxtest.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showing how I use a flat sky plane for the background sky ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_environmentReason</h3>
+        <p>
+            Not only to have something interesting in the background instead of a solid color, but to give a sense of
+            <b>scale</b>. I can use the
+            environment to show how big the wolf is!
+            <br><br>
+            Since this is out of my scope, <b>I will not model the environments</b>. Instead, I will use <a
+                href="https://kenney.nl/assets" target="_blank" rel="noopener noreferrer">Kenney's free assets</a>
+            available to use.
+        </p>
+
+        <h3>:x nutshell_emptyDidNotWork</h3>
+        <p>
+            So what I did is parent everything inside an empty, and then use an array modify.
+            Unfortunately, Array modifier does not work with Empty... for some reason >:[
+        </p>
+
+        <h2 class="subheading">Motion Blur</h2>
+
+        <p>
+            I want to experiment with motion blur, it's a cool way to create some energy and speed. Luckily this is
+            EEVEE, so I can quickly test out how motion blur would look like!
+
+            I found out a <a href="#nutshell_selectiveBlur">:selective blur plugin</a>, implement, and this is the final
+            animation:
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/commandwolf/finalanimation.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Final animation video ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_selectiveBlur</h3>
+        <p>
+            <a href="https://github.com/GitSauce2/selective_motion_blur" target="_blank" rel="noopener noreferrer">
+                Selective Blur plugin</a> helps with motion blur but with a pass. Basically, I can make the robot wolf
+            have no motion blur, while the
+            background is.
+            <br><br>
+            This helps the movement of the wolf to be more clear!
+            <br><br>
+            The downside of this, is the render time will cost at
+            least <b>7 minutes</b>, not a big deal though, just something I would like to mention.
+        </p>
+
+        <h2 class="subheading">Reflection</h2>
+
+        <p>
+            I like how this is supposed to be a one-week project, but it leads to a one-month project.
+            <br><br>
+            This is by far the biggest personal project I have ever done and documented! I want to add some more for
+            this project, but definitely not now due to time constraints, so my journey ends here. I found modelling and
+            animating quite relaxing, while creating the rig and texturing feels boring and mundane for me. You had to
+            start rigging first before animating anyways, so hard work pays off! I learned a lot on this personal
+            project, this really helps me to find something I like after using Blender for so long. This project helps
+            me to decide that I want to become a 3D artist and I want to model more characters in the future, maybe
+            during summer break or during the game production semester.
+            <br><br>
+            Thanks Chris for an amazing personal project!
+        </p>
+    </main>
+
+    <script src="../script/blogarticle.js"></script>
+    <script src="../script/blognavigation.js"></script>
+    <script src="../script/mobilenavigation.js"></script>
+    <script src="../script/nutshell_NC.js"></script>
+
+</body>
+
+</html>

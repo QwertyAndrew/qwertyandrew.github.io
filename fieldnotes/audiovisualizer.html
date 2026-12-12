@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Basic metadata -->
+    <title>Geometry Nodes Audio Visualizer / QA's Fieldnotes</title>
+    <meta name="description"
+        content="A fieldnotes where I explained how I create an Audio Visualizer using Geometry Nodes in Blender." />
+
+    <!-- Open Graph: Discord, Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="article" />
+
+    <!-- Blog's title, change this -->
+    <meta property="og:title" content="Geometry Nodes Audio Visualizer" />
+
+    <meta property="og:description"
+        content="A fieldnotes where I explained how I create an Audio Visualizer using Geometry Nodes in Blender." />
+    <meta property="og:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-audiovisualizer.png" />
+    <meta property="og:url" content="https://qwertyandrew.github.io/fieldnotes/audiovisualizer.html" />
+
+    <!-- Don't change this -->
+    <meta property="og:site_name" content="QA's Portfolio" />
+
+    <!-- Twitter / X card metadata -->
+    <!-- Blog's title, change this -->
+    <meta name="twitter:title" content="Geometry Nodes Audio Visualizer" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description"
+        content="A fieldnotes where I explained how I create an Audio Visualizer using Geometry Nodes in Blender." />
+    <meta name="twitter:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-audiovisualizer.png" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- FAVICON -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/misc/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/misc/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/misc/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="../assets/images/misc/favicon_io/site.webmanifest">
+</head>
+
+<body>
+    <!-- For mobile layout -->
+    <button class="menu-button" aria-label="Open navigation">
+        <img src="../assets/images/icons/menu.svg" alt="">
+    </button>
+    <!-- Navigation bar on the left -->
+    <nav>
+        <ul>
+            <li>
+                <a href="../index.html" class="nav-link">
+                    <div class="nav-link-indicator">
+                        <div class="nav-link-line"></div>
+                    </div>
+                    Works
+                </a>
+            </li>
+
+            <li>
+                <a href="../fieldnotes.html" class="nav-link active">
+                    <div class="nav-link-indicator active"></div>
+                    Fieldnotes
+                </a>
+
+                <ul class="nav-submenu">
+                    <!-- LEAVE THIS EMPTY -->
+                </ul>
+            </li>
+
+            <li>
+                <a href="../about.html" class="nav-link">
+                    <div class="nav-link-indicator"></div>
+                    About
+                </a>
+            </li>
+        </ul>
+
+        <footer class="nav-footer">
+            <a href="mailto:anhlequang04@gmail.com" class="mail">
+                anhlequang04@gmail.com
+            </a>
+
+            <div class="socials-container">
+                <a href="https://github.com/QwertyAndrew" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="../assets/images/misc/github.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/in/le-q-034230240/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+                    <img src="../assets/images/misc/linkedin.svg" alt="">
+                </a>
+
+                <a href="https://bsky.app/profile/qwertyandrew.bsky.social" target="_blank" rel="noopener noreferrer"
+                    aria-label="Bluesky">
+                    <img src="../assets/images/misc/bsky.svg" alt="">
+                </a>
+
+                <a href="https://soundcloud.com/qwertyandrew" target="_blank" rel="noopener noreferrer"
+                    aria-label="SoundCloud">
+                    <img src="../assets/images/misc/soundcloud.svg" alt="">
+                </a>
+            </div>
+        </footer>
+
+        <img class="navBGImage" alt="">
+        <div class="line"></div>
+    </nav>
+
+    <main class="articleBlog">
+        <!-- Mandatory, do not change the below -->
+        <h1 class="title"></h1>
+        <div class="articleMeta">
+            <ul class="tagContainer"></ul>
+            <div class="blogInfo">
+                <time></time>
+                <div class="dotDivider"></div>
+                <span class="readingTime"></span>
+            </div>
+        </div>
+        <!-- Mandatory, do not change the above -->
+
+        <h2 class="subheading">Introduction</h2>
+        <p>
+            Something bothers me... As I'm listening to NCS music for nostalgia, I noticed that they have their <a
+                href="#nutshell_ncsimage">:signature audio visualizer</a>. However, I noticed that apparently no one on
+            the internet have ever tried to recreate this audio visualizer using Blender before.
+            <br><br>
+            So, I decided to try making my own audio visualizer using Blender, that's similar to NCS!
+        </p>
+
+
+
+        <h3>:x nutshell_ncsimage</h3>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/audiovisualizer/logoandvisualizer.webp"
+                alt="Image of NCS logo with their own audio visualizer on the right">
+            <figcaption>
+                [ Image of NCS logo with their own audio visualizer on the right ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_lowPolyReason</h3>
+        <p>
+            The reason why is low-poly is actually harder than high-poly models. We can add extra details easily to an
+            object, but having a limit on the polygon
+            count, that is hard! How I would add details, without adding extra polygons?
+        </p>
+
+        <h2 class="subheading">Research</h2>
+
+        <p>
+            I know that in Blender you can baked sound, but thanks to the new update, you can now baked sounds in a set
+            frequency. After baking the sounds, the lowest value will be 0, and the highest value is 2.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/audiovisualizer/bakedgraph.webp"
+                alt="Baked sound value inside the graph editor">
+            <figcaption>
+                [ Baked sound value inside the graph editor ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I can use that adjust the mesh! Since Geometry nodes exist, I decided to <a
+                href="#nutshell_learnGeoNode">:learn geometry nodes</a> to make the
+            visualizer.
+            I want the audio visualizer to be simple, so I will go for 3 main variables, <a
+                href="#nutshell_threeValue">:Bass, Mids and Highs</a>.
+        </p>
+
+        <h3>:x nutshell_threeValue</h3>
+        <p>
+            <b>Bass</b> should adjust the density of the particle.
+            <br>
+            <b>Mids</b> should adjust the main noise intensity of the particle.
+            <br>
+            <b>Highs</b> should adjust the secondary noise intensity of the particle, which applies on top of the mids.
+        </p>
+
+        <h3>:x nutshell_learnGeoNode</h3>
+        <p>
+            Learning geometry nodes is surprisingly easy, maybe because I love node graph system in Blender!
+            That is why any software that has a graph system, like for shaders, I can learn it in a day or two.
+        </p>
+
+        <h2 class="subheading">Version 1.0</h2>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/v1.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Snippet of Version 1.0 ]
+            </figcaption>
+        </figure>
+
+        <p>
+            This first version is pretty dirty, the geometry node graph didn't have any optimization at all, therefore
+            it is hard to customize if I want to change specific things in the audio visualizer.
+            <br><br>
+            Also, small complaint, notice how it is not a perfect circle? The reason why is because I did the masking
+            first and then the displacement, but it's supposed to be displacement first and then masking to create the
+            perfect circle!
+        </p>
+
+        <h2 class="subheading">Version 2.0</h2>
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/v2.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Snippet of Version 2.0 ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I believe this one is better, this is also where the <a href="#nutshell_betterGeoGraph">:geometry graph</a>
+            is cleaner now!
+            <br><br>
+            One of the feedback I got is from a Discord server I'm in, they wondered if it's in another shape instead of
+            a circle. Right now, the circle mask created using math, it's based on the origin point of the object and
+            threshold the length to have a circle.
+            <br><br>
+            But... technically a mask is just 2 variables, 1s or 0s, so by adding an image texture that's separate 2
+            sides, it is <a href="#nutshell_foxvisualizer">:possible</a>!
+            <br><br>
+            Next up is the <b>ring</b>. It should be a separate object but in the same geometry nodes. From what I can
+            see, the sphere in NCS looks like a <a href="#nutshell_fresnelRingTest">:Fresnel shader</a>.
+        </p>
+
+        <h3>:x nutshell_fresnelRingTest</h3>
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/fresneling.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Fresnel Shader Test ]
+            </figcaption>
+        </figure>
+        <p>
+            We can make it very lava-lamp-like by adding a bump node to the normal, with a noise modifier.
+        </p>
+
+        <h3>:x nutshell_foxvisualizer</h3>
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/v2fox.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Snippet of the second iteration render with GIF image as the mask ]
+            </figcaption>
+        </figure>
+
+        <p>
+            This is more like a feature to be honest, it works well! However, I will go back to the circle masking, it's
+            good to know that image as a mask can work.
+        </p>
+
+        <h3>:x nutshell_betterGeoGraph</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/audiovisualizer/betterGeoGraph.webp"
+                alt="Screenshot of the Geometry Node Graph for the audio visualizer">
+            <figcaption>
+                [ Screenshot of the Geometry Node Graph for the audio visualizer ]
+            </figcaption>
+        </figure>
+
+        <p>
+            It can be cleaner, but this is just perfectionism, as it just small changes :P
+        </p>
+
+        <h2 class="subheading">Version 3.0 (final)</h2>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/audiovisualizer/FinalAudioVisualizerWebmTest.webm" autoplay loop
+                muted>
+            </video>
+            <figcaption>
+                [ Snippet of the final animation ]
+            </figcaption>
+        </figure>
+
+        <p>
+            The ring does help with the boundary, as having empty space masking circle would be awkward. I can even do
+            some organization for the node graph, so it's friendly to use in the future.
+            <br><br>
+            A cool finding I found, the particle or the noise speed can be fast depends on the <a
+                href="#nutshell_bpmExtended">:BPM of the song</a>.
+        </p>
+
+        <h3>:x nutshell_bpmExtended</h3>
+        <p>
+            If the song has a slower BPM, it doesn't make sense to see energetic particles, hence I need a way to adjust
+            the particle noise speed based on the BPM of the song. That's a feature I would like to add, but not now.
+        </p>
+
+        <h2 class="subheading">Reflection</h2>
+
+        <p>
+            So, how did I do?
+            <br>
+            I did learned quite a lot of things about Geometry Nodes! I'm so glad that I worked on this project by
+            myself and Blender documentation instead of relying on YouTube Tutorials or LLM, it helped me to use my
+            brain more.
+            It hurts to learn, the results though? Worth the time.
+            <br><br>
+            Nevertheless, is this task helpful for my future career? Eeh, not necessary, it's a good thing for me at
+            least to learn geometry nodes, as I have been avoiding that for years now, the last I tried to study
+            Geometry Nodes is when it released to the public.
+            <br><br>
+            I can definitely make this better, because I want think that a stranger is going to use this (usability!),
+            so how can I make my graph friendly to use, that's a challenge I can partake in the future. Also, because I
+            like teaching people, I could even make a YouTube tutorial about my findings and how I created this to the
+            public, who knows :3
+            <br><br>
+            Fun small lil project!
+        </p>
+    </main>
+
+    <script src="../script/blogarticle.js"></script>
+    <script src="../script/blognavigation.js"></script>
+    <script src="../script/mobilenavigation.js"></script>
+    <script src="../script/nutshell_NC.js"></script>
+
+</body>
+
+</html>

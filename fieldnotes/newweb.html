@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Basic metadata -->
+    <title>Making My Portfolio Website / QA's Fieldnotes</title>
+    <meta name="description" content="A devlog where I explained how I make my portfolio website." />
+
+    <!-- Open Graph: Discord, Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="article" />
+
+    <!-- Blog's title, change this -->
+    <meta property="og:title" content="Making My Portfolio Website" />
+
+    <meta property="og:description" content="A devlog where I explained how I make my portfolio website." />
+    <meta property="og:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-newweb.png" />
+    <meta property="og:url" content="https://qwertyandrew.github.io/fieldnotes/newweb.html" />
+
+    <!-- Don't change this -->
+    <meta property="og:site_name" content="QA's Portfolio" />
+
+    <!-- Twitter / X card metadata -->
+    <!-- Blog's title, change this -->
+    <meta name="twitter:title" content="Making My Portfolio Website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description" content="A devlog where I explained how I make my portfolio website." />
+    <meta name="twitter:image"
+        content="https://qwertyandrew.github.io/assets/images/misc/portfolio-preview-newweb.png" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- FAVICON -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/misc/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/misc/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/misc/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="../assets/images/misc/favicon_io/site.webmanifest">
+</head>
+
+<body>
+    <!-- For mobile layout -->
+    <button class="menu-button" aria-label="Open navigation">
+        <img src="../assets/images/icons/menu.svg" alt="">
+    </button>
+    <!-- Navigation bar on the left -->
+    <nav>
+        <ul>
+            <li>
+                <a href="../index.html" class="nav-link">
+                    <div class="nav-link-indicator">
+                        <div class="nav-link-line"></div>
+                    </div>
+                    Works
+                </a>
+            </li>
+
+            <li>
+                <a href="../fieldnotes.html" class="nav-link active">
+                    <div class="nav-link-indicator active"></div>
+                    Fieldnotes
+                </a>
+
+                <ul class="nav-submenu">
+                    <!-- LEAVE THIS EMPTY -->
+                </ul>
+            </li>
+
+            <li>
+                <a href="../about.html" class="nav-link">
+                    <div class="nav-link-indicator"></div>
+                    About
+                </a>
+            </li>
+        </ul>
+
+        <footer class="nav-footer">
+            <a href="mailto:anhlequang04@gmail.com" class="mail">
+                anhlequang04@gmail.com
+            </a>
+
+            <div class="socials-container">
+                <a href="https://github.com/QwertyAndrew" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="../assets/images/misc/github.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/in/le-q-034230240/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+                    <img src="../assets/images/misc/linkedin.svg" alt="">
+                </a>
+
+                <a href="https://bsky.app/profile/qwertyandrew.bsky.social" target="_blank" rel="noopener noreferrer"
+                    aria-label="Bluesky">
+                    <img src="../assets/images/misc/bsky.svg" alt="">
+                </a>
+
+                <a href="https://soundcloud.com/qwertyandrew" target="_blank" rel="noopener noreferrer"
+                    aria-label="SoundCloud">
+                    <img src="../assets/images/misc/soundcloud.svg" alt="">
+                </a>
+            </div>
+        </footer>
+
+        <img class="navBGImage" alt="">
+        <div class="line"></div>
+    </nav>
+
+    <main class="articleBlog">
+        <!-- Mandatory, do not change the below -->
+        <h1 class="title"></h1>
+        <div class="articleMeta">
+            <ul class="tagContainer"></ul>
+            <div class="blogInfo">
+                <time></time>
+                <div class="dotDivider"></div>
+                <span class="readingTime"></span>
+            </div>
+        </div>
+        <!-- Mandatory, do not change the above -->
+
+        <h2 class="subheading">Introduction</h2>
+        <p>
+            Technically, I already have a portfolio website:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/firstPortfolio.webp"
+                alt="A screenshot of my first portfolio website, created in 2023 during my third semester.">
+            <figcaption>
+                [ My first portfolio website during my second year ]
+            </figcaption>
+        </figure>
+
+        <p>
+            However, I found a couple of <a href="#nutshell_oldPortfolioBug">:nasty things about it</a>.
+            Therefore, out
+            of pure spite, I decided to start making a completely new portfolio website that can be maintained easily in
+            the future.
+        </p>
+
+        <h3>:x nutshell_oldPortfolioBug</h3>
+        <p>
+            One, it is not mobile friendly.
+            <br>
+            Back then, I was <i>waaaaay</i> too focused on designing it on desktop,
+            causing past me to forgot about the mobile users.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/brokenMobile.webp"
+                alt="A screenshot of a visual menu bug in my old portfolio.">
+            <figcaption>
+                [ Screenshot of my disgusting visual bug that I hate ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Two, it is not direct and not detailed enough.
+            <br>
+            But, what's that mean?
+            <br><br>
+            For example, the art page where I showcase my art, I
+            only give a description on the art itself, but never about how I manage to have the final product (like
+            what's the modelling process, did I follow the pipeline, stuff like that).
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/artPage.webp"
+                alt="A screenshot of my art page from my old portfolio">
+            <figcaption>
+                [ Screenshot of my old art page ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I, generally hate it, and reiterating my old code would drive me crazy!
+        </p>
+
+        <h2 class="subheading">Tiny research</h2>
+        <p>I started with some quick research and put my findings together. The keyword here is <b>ART</b> Portfolio. I
+            checked out a couple of portfolios on the internet, my favourites would be from <a
+                href="https://evannave.com/" target="_blank" rel="noopener noreferrer">Evan Nave</a> and <a
+                href="https://www.davidoneacre.com/" target="_blank" rel="noopener noreferrer">David
+                Oneacre</a>.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/inspiration.webp"
+                alt="A screenshot of both Evan Nave and David Oneacre Portfolios">
+            <figcaption>
+                [ Screenshot of Evan's and David's portfolio ]
+            </figcaption>
+        </figure>
+
+        <p>Once done with the scouting, I found out that in an Art Portfolio, or a work portfolio in general, should
+            contain these things:
+            <br><br>
+            Who are <b>you</b>?
+            <br>
+            What is your <b>final product</b>?
+            <br>
+            <b>How</b> did you make your final product and <b>why</b>?
+            <br>
+            What's your <b>contact information?</b><br><br>
+            I can put information on how did I make my final product in an Article, or a Blog. It is also a way to show
+            if my product actually solve a
+            design challenge!
+        </p>
+
+        <h2 class="subheading">Prototype</h2>
+        <p>
+            To prototype, I use Figma as the main software to create the overall layout first, aka, wireframes!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/firstIteration.webp"
+                alt="Screenshot of my first iteration of my Lo-fi prototype">
+            <figcaption>
+                [ First iteration of my Lo-fi prototype ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I found this kinda off, it felt a bit <b>too generic</b> for me. Maybe because literally all Portfolio
+            Website usually have this kind of layout, and it doesn't really representing me much. So, I tried my best to
+            make another iteration!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/secondIteration.webp"
+                alt="Screenshot of my second iteration of my Lo-fi prototype">
+            <figcaption>
+                [ Second iteration of my Lo-fi prototype ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I tried to go for something like Pinterest. When people open my
+            portfolio, I want to showcase my cool stuff first, and then if they're impressed, they can check the about
+            me section.
+            <br><br>
+            Additionally, the Disc rotating on the right side seems to be the most impressive instead of a grid layout
+            like Pinterest, I guess it is also a way to show the cover art of that music I made too! Heavily inspired by
+            <a href="#nutshell_unbeatableUI">:Unbeatable Pause UI</a>.
+            <br><br>
+            Based on the Lo-fi Prototype, I can now make a Hi-fi version of it:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/hifiPrototype.webp"
+                alt="Screenshot of my first Hi-fi prototype">
+            <figcaption>
+                [ My first Hi-fi prototype ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I want to go for the Mirror's Edge UI vibe, which is why the side bar kinda looks like <a
+                href="#nutshell_mirrorsEdgeUI">:Mirror's Edge Catalyst Pause UI</a>.
+        </p>
+
+        <h3>:x nutshell_unbeatableUI</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/unbeatable.webp" alt="Screenshot of Unbeatable Pause UI">
+            <figcaption>
+                [ Unbeatable Pause Menu ]
+            </figcaption>
+        </figure>
+
+        <h3>:x nutshell_mirrorsEdgeUI</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/mirrorsedgeMenu.webp"
+                alt="Screenshot of Mirror's Edge Catalyst Pause Menu UI">
+            <figcaption>
+                [ Mirror's Edge Catalyst Pause Menu UI ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Development</h2>
+
+        <p>
+            For the sake of simplicity, I will go for the <a href="#nutshell_vanillaReason">:Vanilla route</a>. Visual
+            Studio Code is my main
+            environment to code the portfolio website, just like before. I also need to do
+            some comments too so future me know what's up. Anyways, for organisation, I divided the files into folder
+            like this:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/folderManagement.webp" alt="Screenshot of my folder structure">
+            <figcaption>
+                [ Screenshot of my folder structure in VSC ]
+            </figcaption>
+        </figure>
+
+        <p>
+            I started with the navigation bar:
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/newweb/navbarFunctionable.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing navigation bar functionality ]
+            </figcaption>
+        </figure>
+
+        <p>
+            It also works when you use the previous page functionality from your browser too, super neat.
+            <br><br>
+            Next up is the <a href="#nutshell_pinterestStyle">:Pinterest grid</a>. To add images, I do not want to add
+            them manually in HTML, I will use JSON, it's similiar to Metadata stuff.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/artjsonData.webp" alt="Snippet of my Art JSON Data">
+            <figcaption>
+                [ Snippet of my Art JSON Data ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/newweb/masonry.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the Pinterest layout to display my arts and photos ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Those Metadata contains <b>Title</b> and <b>Description</b> too, which can be use for displaying the
+            information of my images!
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/newweb/fullDescriptionOfImage.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing how images and videos display their Metadata ]
+            </figcaption>
+        </figure>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/newweb/mobilefriendly.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing website being mobile friendly ]
+            </figcaption>
+        </figure>
+
+        <p>
+            This style basically applies to Photo section as well, because technically it is a gallery.
+            <br><br>
+            For the game and website section, I still use a masonry layout, but the bottom of the image contains link
+            that can be useful, since those are projects, soooo it looks like this:
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/gameandwebsite.webp" alt="Screenshot of the game section">
+            <figcaption>
+                [ Screenshot of the game section ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Now for the fun part, <b>Music</b> section!
+        </p>
+
+        <figure>
+            <video src="../assets/images/fieldnotes/newweb/musicShowcase.webm" autoplay loop muted>
+            </video>
+            <figcaption>
+                [ Video showcasing the music section, very proud of this :D ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Initially I added those kind of lines that exist on a vinyl, but according to my friend's feedback, <a
+                href="#nutshell_cdComparison">:that is
+                not how DVD works</a>, so I <b>must</b> make it smooth.
+        </p>
+
+        <h3>:x nutshell_pinterestStyle</h3>
+        <p>
+            The layout used by them apparently is called a <b>Masonry layout</b> (also
+            known as a waterfall layout). So, the idea is unlike a bento box grid, it has the same column width, but
+            various heights! Because the height matters, I divided the image or video into 3 categories: Portrait,
+            Landscape, Square.
+        </p>
+
+        <h3>:x nutshell_cdComparison</h3>
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/disccompare.webp" alt="Diagram comparing Vinyl and DVD">
+            <figcaption>
+                [ Comparision between Vinyl and DVD ]
+            </figcaption>
+        </figure>
+
+        <p>
+            DVD can be read using lasers, while vinyl can be read using a needle (hence the groove is
+            needed).
+        </p>
+
+        <h3>:x nutshell_vanillaReason</h3>
+        <p>
+            Yes, I know it might sounds like the torturious way to create a website, and yes I know it is good to use
+            Static Site Generator, like <a href="https://www.11ty.dev/" target="_blank"
+                rel="noopener noreferrer">Eleventy</a>! But for the time
+            being, Vanillia route means HTML CSS and JavaScript only, and they are already
+            enough for me to make my portfolio website.
+            <br><br>
+            I will keep Eleventy in mind tho! I heard SSG can make portfolio a bit easier to manage :3
+        </p>
+
+        <h2 class="subheading">Result</h2>
+        <p>
+            You are looking at the final result! Well, since I'm writing this blog I missed quite a couple of stuff, but
+            the MVP (Minimal Viable Product) is there, yippee!
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/finalIndexPage.webp" alt="Final index page is the Art gallery">
+            <figcaption>
+                [ The index page of my portfolio, which is the art section ]
+            </figcaption>
+        </figure>
+
+        <p>
+            Currently as I'm writing, the website is hosted on GitHub, called GitPage, because it is free. But, I'm
+            thinking about getting a web domain soon... having a web domain is nice and also the subscription isn't so
+            bad for a year.
+            <br><br>
+            Additionally, having the code on Github helps with <b>version control</b>, and also for me to create
+            <b>issues</b> for future QA to handle.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/issueSystem.webp"
+                alt="Screenshot of my issue page from GitHub">
+            <figcaption>
+                [ Making issues using GitHub for myself ]
+            </figcaption>
+        </figure>
+
+        <h2 class="subheading">Thoughts</h2>
+        <p>
+            Got the website done and in a MVP state was crazy, and I'm proud that I managed to turn my concept into
+            something personal. Even though this is a website that will be sent to companies (I need a job after all),
+            it is a way to express my creativity too. This website is like a home and I managed to build it from
+            scratch, without frameworks or presets!
+            <br><br>
+            I <b>really, really, <i>reeeaaallyyyy</i></b> love the music page so much. It is something I somehow did
+            with a touch of hyperfixation, and I love it.
+            <br><br>
+            On the downside... There are a lot of things that I can improve in terms of the UI/UX side of things, such
+            as micro-animation (which was use a lot in my previous portfolio), bit of decoration, and make sure all the
+            buttons don't have "ghost interation". Additionally, design principle would be cool to make the website
+            visually yummy.
+        </p>
+
+        <figure>
+            <img src="../assets/images/fieldnotes/newweb/designprinciple.webp"
+                alt="Diagram of the design principle from Ebaqdesign">
+            <figcaption>
+                [ Diagram of the <a href="https://www.ebaqdesign.com/fieldnotes/principles-of-design" target="_blank"
+                    rel="noopener noreferrer">design principle</a> ]
+            </figcaption>
+        </figure>
+        <p>
+            Those are the small fixes/patches that I will do in the future, but for now, as it's the MVP, I am very
+            happy on this. It is a hard challenge (I have to admit, I don't think I'm good at front-end development,
+            like I'm going Vanilla and that's like, not awesome sauce xd), but I overcomed and learnt a lot along the
+            way.
+            <br><br>
+            For the readers, I hope this is inspiring for you to make your own website, but an advice I can give to you
+            would be to plan and playtest.
+            <br><br>
+            One unfortunate mistake that I did was immediately going to the development phase, without testing my Hi-fi
+            prototype. Making a prototype can be fast and, well, keyword is <b>prototype</b> so you expect to have a lot
+            of iteration. But due to time constraints, I had to skip the playtest sesh. It would be better for me to
+            show the prototype to my professors and get feedback from there, hell, even ask companies to review my
+            prototype too. So... ask! Even when the prototype is hot garbage, feedback is better than nothing.
+            <br><br>
+            So ya, that's about it, fun project! Now go make your own website, it's very fun, trust me :3
+        </p>
+    </main>
+
+    <script src="../script/blogarticle.js"></script>
+    <script src="../script/blognavigation.js"></script>
+    <script src="../script/mobilenavigation.js"></script>
+
+    <!-- Nutshell library, shout out to Nicky Case :3 -->
+    <script src="../script/nutshell_NC.js"></script>
+</body>
+
+</html>

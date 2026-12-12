@@ -1,52 +1,47 @@
-// Variables
-const sublinks = document.querySelectorAll(".nav-sublink");
 const pages = document.querySelectorAll(".page");
 
-// Functions
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+function resetScroll(el) {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    let node = el;
+    while (node) {
+        if (node.scrollTop) {
+            node.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+        node = node.parentElement;
+    }
+}
+
 function switchPage(targetID) {
     const targetPage = document.querySelector(targetID);
-
     if (!targetPage) return;
 
-    // Hide all pages
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
-
-    // Show target page
+    pages.forEach(page => page.classList.remove("active"));
     targetPage.classList.add("active");
 
-    // Remove all active indicators
     document.querySelectorAll(".nav-sublink-indicator").forEach(indicator => {
         indicator.classList.remove("active");
     });
 
-    // Activate correct indicator
-    const link = document.querySelector(
-        `.nav-sublink[href="${targetID}"]`
-    );
+    const link = document.querySelector(`.nav-sublink[href="${targetID}"]`);
+    const indicator = link?.parentElement?.querySelector(".nav-sublink-indicator");
+    indicator?.classList.add("active");
 
-    if (link) {
-        const indicator = link.parentElement.querySelector(
-            ".nav-sublink-indicator"
-        );
-
-        indicator.classList.add("active");
-    }
+    requestAnimationFrame(() => resetScroll(targetPage));
 }
 
-// Main script
 document.querySelectorAll("nav a").forEach(link => {
     link.addEventListener("click", event => {
         const targetID = link.getAttribute("href");
-
-        // Ignore links that aren't internal section links
         if (!targetID || !targetID.startsWith("#")) return;
 
         event.preventDefault();
-
+        link.blur();
         switchPage(targetID);
-
         history.pushState(null, "", targetID);
     });
 });
