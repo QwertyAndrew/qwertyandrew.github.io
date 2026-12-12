@@ -122,7 +122,7 @@ function calculateReadingTime() {
     const content = article.cloneNode(true);
 
     content.querySelectorAll(
-        ".title, .articleMeta, footer, script, style"
+        ".title, .articleMeta, footer, script, style, h3"
     ).forEach(element => element.remove());
 
     // Count the words in the remaining article.

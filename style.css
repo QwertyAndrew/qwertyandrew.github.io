@@ -197,9 +197,9 @@ body {
 
 .nutshell-bubble-overflow-section figure {
     margin: 1vmin 0;
-    display: flex;
+    /* display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; */
 }
 
 .nutshell-bubble-overflow-section figure>figcaption {
@@ -215,8 +215,13 @@ body {
 
 .nutshell-bubble-overflow-section img,
 .nutshell-bubble-overflow-section video {
-    border-radius: 1rem;
-    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: cover;
+    border-radius: 2vmin;
+
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 .nutshell-bubble-overflow-section b{
@@ -1498,7 +1503,7 @@ main>.page {
     font-family: "lexend";
     font-weight: 100;
     font-size: var(--font-sm);
-    margin: 2vmin 0vmin;
+    margin-bottom: 2vmin;
     line-height: var(--line-height-body);
 }
 
@@ -1519,6 +1524,7 @@ main>.page {
     font-weight: bold;
     font-size: var(--font-lg);
     margin-top: 2.5vmin;
+    margin-bottom: 2vmin;
     line-height: var(--line-height-heading);
 }
 
@@ -1555,19 +1561,10 @@ main>.page {
 }
 
 
-.articleBlog>figure>img {
-    display: block;
-    width: 100%;
-    max-height: 70vh;
-    object-fit: cover;
-    border-radius: 2vmin;
-
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-}
-
+.articleBlog>figure>img,
 .articleBlog>figure>video {
     display: block;
-    width: 100%;
+    max-width: 100%;
     max-height: 70vh;
     object-fit: cover;
     border-radius: 2vmin;
@@ -1657,8 +1654,8 @@ main>.page {
 
 .descriptionTextGroup .left {
     width: 60%;
-    text-align: justify;
-    text-justify: inter-word;
+    /* text-align: justify; */
+    /* text-justify: inter-word; */
 }
 
 .descriptionTextGroup .left p b {

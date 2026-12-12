@@ -2,7 +2,36 @@
 {
     "projects": [
         {
+            "title": "Audio Visualizer",
+            "role": "Technical Artist",
+            "description": "A one-month Blender project where I want to create an audio visualizer that's similiar to NoCopyrightSound labels. This is a Geometry Nodes practice as well, for me to get a grasp on how Geometry Node works in Blender.",
+            "links": [
+                {
+                    "label": "Fieldnotes",
+                    "url": "fieldnotes/audiovisualizer.html"
+                }
+            ],
+            "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/arts/ncsblob.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsangle.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsbts.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
             "title": "The Command Wolf",
+            "role": "3D Artist, Animator",
             "description": "A one-month project where I had the opportunity to practice my 3D modelling skills using Blender, by recreating a robot wolf from the Zoids Animated Series. The poster was created with Figma.",
             "links": [
                 {
@@ -34,35 +63,8 @@
             ]
         },
         {
-            "title": "Audio Visualizer",
-            "description": "A one-month Blender project where I want to create an audio visualizer that's similiar to NoCopyrightSound labels. This is a Geometry Nodes practice as well, for me to get a grasp on how Geometry Node works in Blender.",
-            "links": [
-                {
-                    "label": "Fieldnotes (empty for now)",
-                    "url": ""
-                }
-            ],
-            "media": [
-                {
-                    "type": "video",
-                    "src": "assets/images/works/arts/ncsblob.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/ncsangle.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/ncsbts.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
             "title": "Solar Pulse Systems",
-            "role": "3D Environment Artist, Video Editor, VFX/SFX Designer",
+            "role": "3D Environment Artist, Video Editor, VFX/SFX Designer, Graphic Designer",
             "description": "A Virtual Production project from my university, where we create a short Sci-fi comedy film using the Pixel Playground's Volume. I'm in charged of the Environment Design for the Exploration department, created with Blender. I used Unreal Engine for The Volume. For video editing, I used Davinci Resolve.",
             "links": [
                 {
@@ -71,11 +73,6 @@
                 }
             ],
             "media": [
-                {
-                    "type": "video",
-                    "src": "assets/images/works/arts/vfxsps.webm",
-                    "alt": ""
-                },
                 {
                     "type": "image",
                     "src": "assets/images/works/arts/spsposter1.webp",
@@ -87,6 +84,11 @@
                     "alt": ""
                 },
                 {
+                    "type": "video",
+                    "src": "assets/images/works/arts/vfxsps.webm",
+                    "alt": ""
+                },
+                {
                     "type": "image",
                     "src": "assets/images/works/arts/environmentdesign.webp",
                     "alt": ""
@@ -95,12 +97,9 @@
         },
         {
             "title": "Stray",
+            "role": "Technical Artist, 3D/2D Artist",
             "description": "This is a one week project during the summer, a 3D art created with Blender, drawing overlay using FireAlpaca, and Figma for extra post-processing / additional graphics. This work is used for our team's music cover art!",
             "links": [
-                {
-                    "label": "Fieldnotes (empty for now)",
-                    "url": ""
-                },
                 {
                     "label": "Soundcloud",
                     "url": "https://soundcloud.com/qwertyandrew/stray"
@@ -131,6 +130,7 @@
         },
         {
             "title": "Samplicity X GenreComp",
+            "role": "Technical Artist, Graphic Designer",
             "description": "A Cover Art project for Samplicity Community Event from FORM (an event where musician have to make a track using given samples). The art was created with Blender, along side Figma for additional post-processing / graphics.",
             "links": [
                 {
@@ -163,12 +163,9 @@
         },
         {
             "title": "100 Days In [FORM] Civilization",
+            "role": "Technical Artist",
             "description": "A cover art project collaborated with Kate Chaos (she worked on the poster), created with Blender, for a 50vs50 Community Event in FORM (an event where 2 big teams, each contains 10 musicians, make a track to compete each other).",
             "links": [
-                {
-                    "label": "Fieldnotes (empty for now)",
-                    "url": ""
-                },
                 {
                     "label": "Soundcloud",
                     "url": "https://soundcloud.com/the-formaholics/giggleshitters-100-days-in"
