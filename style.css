@@ -584,8 +584,7 @@ main>.page {
 
 .role {
     font-family: "lexend";
-    font-size: var(--font-xs);
-    font-weight: bolder;
+    font-size: var(--font-sm);
     color: var(--secondary);
     padding-left: 4vmin;
     line-height: var(--line-height-tight);
