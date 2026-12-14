@@ -1,3 +1,9 @@
+let galleries = [];
+const main_container = document.getElementsByTagName("main")[0];
+
+// Make it not too strict like 0 or 1
+const scroll_detection_offset = 20;
+
 document.addEventListener("DOMContentLoaded", async () => {
 
     // CATEGORY CONFIGURATION
@@ -22,7 +28,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const DEFAULT_MEDIA = "assets/images/misc/placeholder.webp";
     const minimal_arrow = "assets/images/icons/minimalArrow.svg";
-
 
     // Fetching
     for (const category of categories) {
@@ -71,7 +76,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 section.appendChild(description);
 
-
                 // And links
                 if (project.links?.length > 0) {
 
@@ -94,22 +98,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                     section.appendChild(linksContainer);
                 }
 
-                // isBestWork? An indicator saying that this is my best work or proudest work
-                // I'm not going to implement this because if there's best work, then the work that doesn't have the tag means it is bad
-                // if (project.isBestWork) {
-                //     console.log("Heya, this project:", project.title, "is the best work!")
-                //     // Create a div element inside the H1 text, should work
-                //     const isBestWorkStar = document.createElement("img")
-
-                //     title.appendChild(isBestWorkStar);
-                // }
-
-
-
                 // MEDIA GALLERY
                 const gallery = document.createElement("div");
                 gallery.classList.add("scrollable-gallery");
 
+                // For each media obj for this project
                 project.media?.forEach(media => {
 
                     const mediaContainer = document.createElement("div");
@@ -177,19 +170,43 @@ document.addEventListener("DOMContentLoaded", async () => {
                 rightArrowImg.src = minimal_arrow;
                 rightArrowContainer.appendChild(rightArrowImg);
 
+                // Initially, left arrow is off, and right arrow is on
+                // I think this can be automated so imma comment for now
+                // leftArrowContainer.setAttribute("show", "no");
+                // rightArrowContainer.setAttribute("show", "yes");
+
                 // Add arrows to the gallery area
                 gallery.appendChild(leftArrowContainer);
                 gallery.appendChild(rightArrowContainer);
-                
+
+                // Add a listener to check for user scrolling it
+                gallery.addEventListener("scroll", () => {
+                    showGalleryArrow(gallery);
+                });
+
+                galleries.push(gallery);
+
                 section.appendChild(gallery);
-                
+
                 // add the section to the page container gg
                 container.appendChild(section);
-                
-                // Only show when gallery has a scroll bar This should be in IndexNavigation.js?
-                // When user initially in art page, it can check for the art project, but not for other type of projects out there :/
-                console.log(category.source, gallery.scrollWidth);
 
+                // observe gallery
+                // We want to check if there's any update to the gallery, especially it's SIZE
+                // This catches changes to the CONTAINER ITSELF
+                const galleryObserver = new ResizeObserver(() => {
+                    showGalleryArrow(gallery);
+                });
+
+                galleryObserver.observe(gallery);
+
+                // Check for images and videos
+                // This catches changes to the CONTENT inside the CONTAINER
+                gallery.querySelectorAll("img, video").forEach(media => {
+                    galleryObserver.observe(media);
+                });
+
+                clickGalleryArrow(leftArrowContainer, rightArrowContainer, gallery);
             });
 
         } catch (error) {
@@ -206,3 +223,91 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 });
+
+window.addEventListener("resize", () => {
+    galleries.forEach(gallery => {
+        showGalleryArrow(gallery)
+    });
+});
+
+// console.log(main_container.clientWidth)
+
+function showGalleryArrow(gallery) {
+    // If there's no gallery just return nothing
+    if (!gallery) return;
+
+    // Grab the arrows inside this SPECIFIC gallery
+    const leftArrow = gallery.querySelector(".leftArrowContainer");
+    const rightArrow = gallery.querySelector(".rightArrowContainer");
+
+    // If they nonexistent, return nothing
+    if (!leftArrow || !rightArrow) return;
+
+    // Check if the gallery actually needs a scrollbar
+    // (We can use gallery.clientWidth instead of main_container.clientWidth xdd)
+    const hasScrollbar = gallery.scrollWidth > gallery.clientWidth;
+
+    if (!hasScrollbar) {
+        leftArrow.setAttribute("show", "no");
+        rightArrow.setAttribute("show", "no");
+        return; //no scroll bar, no arrows
+    }
+
+    // Check scroll positions
+    const isAtStart = gallery.scrollLeft <= scroll_detection_offset;
+    const isAtEnd = gallery.scrollWidth - gallery.scrollLeft - gallery.clientWidth <= scroll_detection_offset;
+
+    if (isAtStart) {
+        leftArrow.setAttribute("show", "no");
+        rightArrow.setAttribute("show", "yes");
+    } else if (isAtEnd) {
+        leftArrow.setAttribute("show", "yes");
+        rightArrow.setAttribute("show", "no");
+    } else {
+        // show both when they are somewhere in the middle
+        leftArrow.setAttribute("show", "yes");
+        rightArrow.setAttribute("show", "yes");
+    }
+}
+
+function clickGalleryArrow(leftArrow, rightArrow, gallery) {
+    // fail safe check
+    if (!leftArrow || !rightArrow || !gallery) return;
+
+    // function to get the media inside the gallery
+    const getMediaItems = () => Array.from(gallery.querySelectorAll(".clickable-media"));
+
+    // Click RIGHT arrow, scroll RIGHT to the next item
+    rightArrow.addEventListener("click", () => {
+        const items = getMediaItems();
+        // Find the first item positioned further right than the current scroll position (with a small buffer)
+        const nextItem = items.find(item => item.offsetLeft > gallery.scrollLeft + 50);
+
+        if (nextItem) {
+            gallery.scrollTo({
+                left: nextItem.offsetLeft,
+                behavior: "smooth"
+            });
+        }
+    });
+
+    // Click LEFT arrow, scroll LEFT to the previous item
+    leftArrow.addEventListener("click", () => {
+        const items = getMediaItems();
+        // Reverse the list to find the closest item positioned to the left of the current scroll position
+        const prevItem = [...items].reverse().find(item => item.offsetLeft < gallery.scrollLeft - 50);
+
+        // If there is no previous item, OR the previous item is the first image
+        if (!prevItem || prevItem === items[0]) {
+            gallery.scrollTo({
+                left: 0,
+                behavior: "smooth"
+            });
+        } else {
+            gallery.scrollTo({
+                left: prevItem.offsetLeft,
+                behavior: "smooth"
+            });
+        }
+    });
+}

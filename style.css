@@ -639,6 +639,7 @@ main>.page {
     scroll-behavior: smooth;
     scroll-snap-type: x proximity;
     scroll-padding-left: 4vmin;
+    user-select: none;
 }
 
 /* Arrows for Gallery */
@@ -656,17 +657,20 @@ main>.page {
     justify-content: center;
     align-items: center;
 
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
 }
 
 .leftArrowContainer[show=yes],
 .rightArrowContainer[show=yes]{
-    display: flex;
+    pointer-events: auto;
+    opacity: 1;
 }
 
 .leftArrowContainer[show=no],
 .rightArrowContainer[show=no]{
-    display: none;
+    pointer-events: none;
+    opacity: 0;
 }
 
 .leftArrowContainer {
