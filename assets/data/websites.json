@@ -54,11 +54,6 @@
                     "alt": ""
                 },
                 {
-                    "type": "video",
-                    "src": "assets/images/works/websites/gdp3.webm",
-                    "alt": ""
-                },
-                {
                     "type": "image",
                     "src": "assets/images/works/websites/pokemonbts.webp",
                     "alt": ""
@@ -120,16 +115,6 @@
                 {
                     "type": "video",
                     "src": "assets/images/works/websites/snake2.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "video",
-                    "src": "assets/images/works/websites/snake3.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "video",
-                    "src": "assets/images/works/websites/snake4.webm",
                     "alt": ""
                 },
                 {

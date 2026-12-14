@@ -31,7 +31,8 @@
                     "src": "assets/images/works/arts/robotwolfposter.webp",
                     "alt": ""
                 }
-            ]
+            ],
+            "isBestWork": true
         },
         {
             "title": "Audio Visualizer",
@@ -62,7 +63,7 @@
             ]
         },
         {
-            "title": "50VS50 Cover Art",
+            "title": "Formaholic Cover Art",
             "role": "Art Director, Technical Artist",
             "description": "A one-week music cover art project, collaborated with the team and Kate Chaos (she worked on the middle poster). I was in charge of the initial idea, built the scene, and created a sticker shader system for the musicians using Blender. After this project, the end result got a lot of positive reaction from my team members and the audience during listening party!",
             "links": [
