@@ -92,7 +92,6 @@
             "title": "MiniMedicVR",
             "role": "Game Developer, Art Director, Technical Artist",
             "description": "An internship project for InMotionVR where I worked on a game about exploring the human body as a nanobot. I was in charge of the first prototype and the overall art style of the game. I use Blender, Unity, Meta Quest 3.",
-            "links": [],
             "media": [
                 {
                     "type": "video",
@@ -142,6 +141,21 @@
             ],
             "media": [
                 {
+                    "type": "video",
+                    "src": "assets/images/works/games/tntui.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/games/tntui2.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/games/tntrain.webm",
+                    "alt": ""
+                },
+                {
                     "type": "image",
                     "src": "assets/images/works/games/train.webp",
                     "alt": ""
@@ -163,6 +177,11 @@
                 }
             ],
             "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/games/aptui.webm",
+                    "alt": ""
+                },
                 {
                     "type": "image",
                     "src": "assets/images/works/games/apt.webp",
