@@ -1,38 +1,9 @@
-
 {
     "projects": [
         {
-            "title": "Triple-A Stairway",
-            "role": "Artist, Designer, Music/SFX producer",
-            "description": "For the Second Loot Goblins Game Jam, a game where you need to escape the tower by using a set of 3D stair assets. I was in charge of the 3D assets, the game concept, and the music/sfx of the game.",
-            "links": [
-                {
-                    "label": "itch.io",
-                    "url": "https://nebbdev.itch.io/triple-a-stairway"
-                }
-            ],
-            "media": [
-                {
-                    "type": "image",
-                    "src": "assets/images/works/games/stair.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/games/stair2.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/games/stair3.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
             "title": "KRAAI: Fix My Streets",
             "role": "Art Director, Technical Artist, Animator",
-            "description": "A Haeva Studio product, a mobile casual puzzle game where the player help the city by fixing real streets problem using The Netherland's Street Design Philosophy. I'm in charge of Quality Checks on the 3D aspect of the game, by guiding + teaching the art interns from Dogfood Studio at Fontys.",
+            "description": "A Haeva Studio product, a mobile casual puzzle Godot game where the player help the city by fixing real streets problem using The Netherland's Street Design Philosophy. I'm in charge of Quality Checks on the 3D aspect of the game, by guiding + teaching the art interns from Dogfood Studio at Fontys.",
             "links": [
                 {
                     "label": "Website",
@@ -58,17 +29,45 @@
             ]
         },
         {
+            "title": "Triple-A Stairway",
+            "role": "Artist, Designer, Music/SFX producer",
+            "description": "A 4-day game jam project with the theme It's A Trap, a Godot game where you climb your way out of the tower by using a set of 3D stair assets. I was in charge of the game concept, 3D assets made with Blender, and the music/sfx made with FL Studio. Although we did not get to top 3, this project helps me get used with the engine and learn GDScript.",
+            "links": [
+                {
+                    "label": "itch.io",
+                    "url": "https://nebbdev.itch.io/triple-a-stairway"
+                }
+            ],
+            "media": [
+                {
+                    "type": "image",
+                    "src": "assets/images/works/games/stair.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/games/stair2.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/games/stair3.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
             "title": "Tower Of Literal Randomness",
             "role": "Project Lead, Game Designer, UI Designer, Music Producer, SFX Designer",
-            "description": "A summer game project with friends. A Roblox competitive multiplayer, tower platformer with random generation game, where players race upward for the highest score.<br>Created using Roblox Studio, Blender for 3D models, Figma for UI, and FL Studio for Music/SFX.",
+            "description": "A Roblox summer game project with friends. A competitive multiplayer, tower platformer with random generation game, where players race upward for the highest score.<br>I'm in charge of the game design, UI made with Figma and Music/SFX made with FL Studio.",
             "links": [
                 {
                     "label": "Roblox",
                     "url": "https://www.roblox.com/games/80809896342264/Tower-of-Literal-Randomness"
                 },
                 {
-                    "label":"Music",
-                    "url":"https://soundcloud.com/qwertyandrew/sets/tolr-ost"
+                    "label": "Music",
+                    "url": "https://soundcloud.com/qwertyandrew/sets/tolr-ost"
                 }
             ],
             "media": [
@@ -93,8 +92,6 @@
             "title": "MiniMedicVR",
             "role": "Game Developer, Art Director, Technical Artist",
             "description": "An internship project for InMotionVR where I worked on a game about exploring the human body as a nanobot. I was in charge of the first prototype and the overall art style of the game. I use Blender, Unity, Meta Quest 3.",
-            "links":[
-            ],
             "media": [
                 {
                     "type": "video",
@@ -129,31 +126,9 @@
             ]
         },
         {
-            "title": "Doggone",
-            "role": "Environment Designer, Game Designer, 3D Artist",
-            "description": "This is a university duo project, A 2.5D local co-op platformer, play as 2 different dogs, solving puzzles using their own features / abilities. The game was created using Unity, 3D assets using Blender and Kenney's Environment Assets",
-            "links": [
-                {
-                    "label": "Trailer",
-                    "url": "https://www.youtube.com/watch?v=OCQw6t_I1e0"
-                },
-                {
-                    "label": "itch.io",
-                    "url": "https://qwertyandrew.itch.io/doggone"
-                }
-            ],
-            "media": [
-                {
-                    "type": "image",
-                    "src": "assets/images/works/games/doggone.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
             "title": "The Night Train",
-            "role": "UI Designer, Music Producer, VFX Artist",
-            "description": "A Roblox Showcase / Hang out Experience , depicting a metro train environment. The game inspired by the Netherland's NS train and Hong Kong's MTR interior design. This project was created in Roblox Studio, while the Music and SFX were created using FL Studio.",
+            "role": "UI Designer, Music Producer, Technical Artist",
+            "description": "A Roblox Showcase / Hang out Experience , depicting a metro train environment. The game inspired by the Netherland's NS train and Hong Kong's MTR interior design. I was in charge of the Music and SFX made with FL Studio, UI Animation in the engine, and the rain-on-the-window effect.",
             "links": [
                 {
                     "label": "Roblox",
@@ -166,6 +141,21 @@
             ],
             "media": [
                 {
+                    "type": "video",
+                    "src": "assets/images/works/games/tntui.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/games/tntui2.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/games/tntrain.webm",
+                    "alt": ""
+                },
+                {
                     "type": "image",
                     "src": "assets/images/works/games/train.webp",
                     "alt": ""
@@ -173,31 +163,9 @@
             ]
         },
         {
-            "title": "The Night Train: Bronzeridge",
-            "role": "UI Designer, Music Producer",
-            "description": "A small showcase experience created in Roblox, based off The Night Train. This experience canonically depicting the station of Bronzeridge. The game was created using Roblox Studio, while the music and SFX were created using FL Studio.",
-            "links": [
-                {
-                    "label": "Roblox",
-                    "url": "https://www.roblox.com/games/135085261442408/The-Night-Train-Bronzeridge"
-                },
-                {
-                    "label": "Music",
-                    "url": "https://soundcloud.com/qwertyandrew/at-the-station"
-                }
-            ],
-            "media": [
-                {
-                    "type": "image",
-                    "src": "assets/images/works/games/bronzeridge.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
             "title": "The Apartment",
-            "role": "Project Lead, UI Designer, 3D Artist, Music Producer, Animator, Coder",
-            "description": "A Roblox Showcase / Hang out Experience. This was part of my high school literature assignment, inspired by the book Kitchen, written by Mahoko Yoshimoto. This experience was created using Roblox Studio, while the music and SFX were created using FL Studio.",
+            "role": "Project Lead, UI Designer, 3D Artist, Music Producer, Animator, Scripter",
+            "description": "A Roblox Showcase / Hang out Experience. This was part of my high school Literature assignment, inspired by the book Kitchen, written by Mahoko Yoshimoto. With the team of 4, I was in charge of the environment design, UI animation made in the engine, character animations, and a bit of coding.",
             "links": [
                 {
                     "label": "Roblox",
@@ -209,6 +177,11 @@
                 }
             ],
             "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/games/aptui.webm",
+                    "alt": ""
+                },
                 {
                     "type": "image",
                     "src": "assets/images/works/games/apt.webp",

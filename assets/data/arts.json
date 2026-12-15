@@ -1,38 +1,9 @@
-
 {
     "projects": [
         {
-            "title": "Audio Visualizer",
-            "role": "Technical Artist",
-            "description": "A one-month Blender project where I want to create an audio visualizer that's similiar to NoCopyrightSound labels. This is a Geometry Nodes practice as well, for me to get a grasp on how Geometry Node works in Blender.",
-            "links": [
-                {
-                    "label": "Fieldnotes",
-                    "url": "fieldnotes/audiovisualizer.html"
-                }
-            ],
-            "media": [
-                {
-                    "type": "video",
-                    "src": "assets/images/works/arts/ncsblob.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/ncsangle.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/ncsbts.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
-            "title": "The Command Wolf",
+            "title": "The Command Wolf Animation",
             "role": "3D Artist, Animator",
-            "description": "A one-month project where I had the opportunity to practice my 3D modelling skills using Blender, by recreating a robot wolf from the Zoids Animated Series. The poster was created with Figma.",
+            "description": "A one-month personal university project where I had the opportunity to practice my 3D modelling skills using Blender. The goal is to recreate a robot wolf from the Zoids Animated Series. With my professor's guidance, this project helps me to be better at 3D modelling, rigging and animating.",
             "links": [
                 {
                     "label": "Fieldnotes",
@@ -60,111 +31,41 @@
                     "src": "assets/images/works/arts/robotwolfposter.webp",
                     "alt": ""
                 }
-            ]
-        },
-        {
-            "title": "Solar Pulse Systems",
-            "role": "3D Environment Artist, Video Editor, VFX/SFX Designer, Graphic Designer",
-            "description": "A Virtual Production project from my university, where we create a short Sci-fi comedy film using the Pixel Playground's Volume. I was in charge of the Environment Design for the Exploration department, created with Blender. I used Unreal Engine for The Volume. For video editing, I used Davinci Resolve.",
-            "links": [
-                {
-                    "label": "YouTube",
-                    "url": "https://www.youtube.com/watch?v=uUMHigxCLYI"
-                }
             ],
-            "media": [
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/spsposter1.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "video",
-                    "src": "assets/images/works/arts/spsvideosnippet.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "video",
-                    "src": "assets/images/works/arts/vfxsps.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/environmentdesign.webp",
-                    "alt": ""
-                }
-            ]
+            "isBestWork": true
         },
         {
-            "title": "Stray",
-            "role": "Technical Artist, 3D/2D Artist",
-            "description": "This is a one week project during the summer, a 3D art created with Blender, drawing overlay using FireAlpaca, and Figma for extra post-processing / additional graphics. This work is used for our team's music cover art!",
-            "links": [
-                {
-                    "label": "Soundcloud",
-                    "url": "https://soundcloud.com/qwertyandrew/stray"
-                }
-            ],
-            "media": [
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/strayicon.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/strayfirealpaca.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/straybts.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/straybts2.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
-            "title": "Samplicity X GenreComp",
-            "role": "Technical Artist, Graphic Designer",
-            "description": "A Cover Art project for Samplicity Community Event from FORM (an event where musician have to make a track using given samples). The art was created with Blender, along side Figma for additional post-processing / graphics.",
-            "links": [
-                {
-                    "label": "YouTube",
-                    "url": "https://www.youtube.com/watch?v=9WQwbHvrmU0"
-                }
-            ],
-            "media": [
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/samplicityicon2.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/samplicityicon3.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/samplicitybanner.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/samplicitybts.webp",
-                    "alt": ""
-                }
-            ]
-        },
-        {
-            "title": "100 Days In [FORM] Civilization",
+            "title": "Audio Visualizer",
             "role": "Technical Artist",
-            "description": "A cover art project collaborated with Kate Chaos (she worked on the poster), created with Blender, for a 50vs50 Community Event in FORM (an event where 2 big teams, each contains 10 musicians, make a track to compete each other).",
+            "description": "A one-month personal project for me to practice Geometry Nodes using Blender. The goal is to create an audio visualizer that's similiar to NoCopyrightSound labels. This project helps me to get a grasp on how Geometry Node works, and enhance my Blender technical skills.",
+            "links": [
+                {
+                    "label": "Fieldnotes",
+                    "url": "fieldnotes/audiovisualizer.html"
+                }
+            ],
+            "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/arts/ncsblob.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsangle.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsbts.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
+            "title": "Formaholic Cover Art",
+            "role": "Art Director, Technical Artist",
+            "description": "A one-week music cover art project, collaborated with the team and Kate Chaos (she worked on the middle poster). I was in charge of the initial idea, built the scene, and created a sticker shader system for the musicians using Blender. After this project, the end result got a lot of positive reaction from my team members and the audience during listening party!",
             "links": [
                 {
                     "label": "Soundcloud",
@@ -195,72 +96,100 @@
             ]
         },
         {
-            "title": "Archived Artwork",
-            "description": "They are all random artwork I created using Blender, FireAlpaca, or even Figma.<br>Most of them are pretty old... therefore I won't be deep diving on them as much as the projects above.",
+            "title": "Solar Pulse Systems Short Film",
+            "role": "3D Environment Artist, Video Editor, VFX/SFX Designer, Graphic Designer",
+            "description": "A Virtual Production semester university project. With a team of 3, we created a short film using the Pixel Playground's Volume. I was in charge of the Environment Design, created with Blender, implemented to Unreal Engine. This project helps me to be better in Blender to Unreal Engine workflow, and the technical side of Virtual Production.",
+            "links": [
+                {
+                    "label": "YouTube",
+                    "url": "https://www.youtube.com/watch?v=uUMHigxCLYI"
+                }
+            ],
             "media": [
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/unison.webp",
+                    "src": "assets/images/works/arts/spsposter1.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/arts/spsvideosnippet.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/arts/vfxsps.webm",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/handart.webp",
+                    "src": "assets/images/works/arts/environmentdesign.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
+            "title": "Stray Cover Art",
+            "role": "Technical Artist, 3D/2D Artist",
+            "description": "A one-week personal summer project, where I created a 3D art with Blender, FireAlpaca and Figma for a music cover. As the result, the team members love it, and approved to use it. This project helps me to improve on my drawing skills, and compositing the 3D environment using free assets from Max Hay's.",
+            "links": [
+                {
+                    "label": "Soundcloud",
+                    "url": "https://soundcloud.com/qwertyandrew/stray"
+                }
+            ],
+            "media": [
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/strayicon.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/fractalart.webp",
+                    "src": "assets/images/works/arts/strayfirealpaca.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/connectedworld.webp",
+                    "src": "assets/images/works/arts/straybts.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/samplicityicon.webp",
+                    "src": "assets/images/works/arts/straybts2.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
+            "title": "Samplicity X GenreComp Cover Art",
+            "role": "Technical Artist, Graphic Designer",
+            "description": "A short cover art project for Samplicity Community Event from FORM, an event where musician have to make a track using given samples. The art was created with Blender, along side Figma for additional post-processing / graphics. This cover art got the most vote for the event!",
+            "links": [
+                {
+                    "label": "YouTube",
+                    "url": "https://www.youtube.com/watch?v=9WQwbHvrmU0"
+                }
+            ],
+            "media": [
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/samplicityicon2.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/jellyfishwallpaper.webp",
+                    "src": "assets/images/works/arts/samplicityicon3.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/2024.webp",
+                    "src": "assets/images/works/arts/samplicitybanner.webp",
                     "alt": ""
                 },
                 {
                     "type": "image",
-                    "src": "assets/images/works/arts/dystop.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/frame.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/lockscreen.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/orbwallpaper.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/oxy.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/temple.webp",
+                    "src": "assets/images/works/arts/samplicitybts.webp",
                     "alt": ""
                 }
             ]

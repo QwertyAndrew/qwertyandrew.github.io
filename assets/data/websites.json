@@ -1,9 +1,37 @@
 {
     "projects": [
         {
+            "title": "Dong Do Thanh",
+            "role": "UI Designer, Front-End Developer",
+            "description": "A summer internship at Mazda Thao Dien, where my task is to fix/remake the current Dong Do Thanh website. In a team of 3, I was in charge of UI prototypes using Figma, collaborated with the UX/UI designer team, and worked with a back-end developer to create the company website.",
+            "links": [
+                {
+                    "label": "Website",
+                    "url": "https://dongdothanh.com/"
+                }
+            ],
+            "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/websites/ddtshowcase.webm ",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/websites/ddt2.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/websites/ddt.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
             "title": "Guess Dat Pokemon",
             "role": "UI Designer, Front-End Developer",
-            "description": "A web-based game where you guess a randomly chosen Pokemon. The website is Vanilla, meaning it was made using HTML, CSS and JavaScript only.",
+            "description": "A one-week university project where my task is to create a guessing game. The website is Vanilla, meaning it was made using HTML, CSS and JavaScript only. The project ",
             "links": [
                 {
                     "label": "Devlog",
@@ -16,8 +44,23 @@
             ],
             "media": [
                 {
+                    "type": "video",
+                    "src": "assets/images/works/websites/gdp.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/websites/gdp2.webm",
+                    "alt": ""
+                },
+                {
                     "type": "image",
-                    "src": "assets/images/works/websites/pokemon.png",
+                    "src": "assets/images/works/websites/pokemonbts.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/websites/pokemon.webp",
                     "alt": ""
                 }
             ]
@@ -38,8 +81,13 @@
             ],
             "media": [
                 {
+                    "type": "video",
+                    "src": "assets/images/works/websites/ips.webm",
+                    "alt": ""
+                },
+                {
                     "type": "image",
-                    "src": "assets/images/works/websites/ips.png",
+                    "src": "assets/images/works/websites/ips.webp",
                     "alt": ""
                 }
             ]
@@ -60,8 +108,23 @@
             ],
             "media": [
                 {
+                    "type": "video",
+                    "src": "assets/images/works/websites/snake.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "video",
+                    "src": "assets/images/works/websites/snake2.webm",
+                    "alt": ""
+                },
+                {
                     "type": "image",
-                    "src": "assets/images/works/websites/snake.png",
+                    "src": "assets/images/works/websites/snakebts.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/websites/snake.webp",
                     "alt": ""
                 }
             ]
