@@ -1502,10 +1502,27 @@ main>.page {
 .blogContainer {
     width: min(100%, 1200px);
 
-    padding-top: 5vmin;
+    padding-top: 0vmin;
 
     opacity: 0;
-    animation: page-activeanimation 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    animation: blog-showanimation 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    gap: 0vmin;
+}
+
+@keyframes blog-showanimation {
+    from {
+        opacity: 0;
+        padding-top: 0vmin;
+        gap: 0vmin;
+
+    }
+
+    to {
+        opacity: 1;
+        padding-top: 5vmin;
+        gap: 3vmin;
+
+    }
 }
 
 /* Individual blog entry */
@@ -1632,8 +1649,6 @@ main>.page {
     height: 0.1vmin;
     min-height: 5px;
 
-    margin: 2.5vmin 0;
-
     border-radius: 100vmin;
 
     background-color: var(--secondary);
@@ -1646,6 +1661,18 @@ main>.page {
     padding: 10vmin 20vmin;
 }
 
+@keyframes tweenArticle {
+    from {
+        opacity: 0;
+        transform: translateY(-5vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0vmin);
+    }
+}
+
 .articleBlog>.title {
     font-family: "forcedsquare";
     font-size: var(--font-xl);
@@ -1653,6 +1680,10 @@ main>.page {
     width: 100%;
     text-align: center;
     color: var(--primary);
+
+    opacity: 0;
+
+    animation: tweenArticle 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>footer>h1 {
@@ -1680,6 +1711,9 @@ main>.page {
     gap: 1.5vmin;
     flex-direction: column;
     margin-top: 2vmin;
+
+    opacity: 0;
+    animation: tweenArticle 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleMeta .blogInfo {
@@ -1720,6 +1754,8 @@ main>.page {
     font-size: var(--font-sm);
     margin-bottom: 2vmin;
     line-height: var(--line-height-body);
+    opacity: 0;
+    animation: tweenArticle 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>p>b {
@@ -1740,6 +1776,9 @@ main>.page {
     margin-top: 2.5vmin;
     margin-bottom: 2vmin;
     line-height: var(--line-height-heading);
+
+    opacity: 0;
+    animation: tweenArticle 1s 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>p,
@@ -1751,6 +1790,10 @@ main>.page {
     color: var(--text);
 }
 
+/* This is nutshell, should be invisible */
+.articleBlog > h3{
+    opacity: 0;
+}
 
 /* BLOG IMAGE AND CAPTION */
 
@@ -1758,6 +1801,9 @@ main>.page {
     display: block;
     width: 100%;
     border-radius: 2vmin;
+
+    opacity: 0;
+    animation: tweenArticle 1s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>figure>figcaption {
