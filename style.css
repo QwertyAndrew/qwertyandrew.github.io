@@ -927,12 +927,12 @@ main>.page {
 }
 
 .clickable-media>img[show=yes],
-.clickable-media>video[show=yes]{
+.clickable-media>video[show=yes] {
     opacity: 1;
 }
 
 .clickable-media>img[show=no],
-.clickable-media>video[show=no]{
+.clickable-media>video[show=no] {
     opacity: 0;
 }
 
@@ -1718,7 +1718,17 @@ main>.page {
 
     opacity: 0;
 
+    white-space: nowrap;
+
     animation: tweenArticle 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.articleBlog>.title::before{
+    content: "[ ";
+}
+
+.articleBlog>.title::after{
+    content: " ]";
 }
 
 .articleBlog>footer>h1 {
@@ -2145,6 +2155,7 @@ main>.page {
 
     .articleBlog>.title {
         line-height: 1.05;
+        white-space: wrap;
     }
 
     .articleMeta {

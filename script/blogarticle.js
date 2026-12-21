@@ -15,7 +15,7 @@ async function loadBlogArticle() {
 
     // Title
     const title = document.querySelector(".articleBlog .title");
-    title.textContent = `[ ${blog.title} ]`;
+    title.textContent = blog.title;
 
     // Date
     const date = document.querySelector(".articleBlog time");
