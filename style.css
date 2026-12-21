@@ -1791,7 +1791,7 @@ main>.page {
 }
 
 /* This is nutshell, should be invisible */
-.articleBlog > h3{
+.articleBlog>h3 {
     opacity: 0;
 }
 
@@ -1846,7 +1846,6 @@ main>.page {
     background-size: cover;
     background-position: top right;
     filter: blur(5px);
-    transform: scale(1.05);
     overflow: hidden;
 
     mask-image: linear-gradient(to bottom,
@@ -1856,6 +1855,21 @@ main>.page {
     -webkit-mask-image: linear-gradient(to bottom,
             rgba(0, 0, 0, 0.9) 0%,
             transparent 100%);
+
+    opacity: 0;
+    animation: tweenCityImage 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenCityImage {
+    from {
+        opacity: 0;
+        transform: translateY(-10vmin) scale(1.05);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0vmin) scale(1.05);
+    }
 }
 
 .topTextGroup {
@@ -1865,6 +1879,21 @@ main>.page {
     width: fit-content;
     margin: 5vmin 0vmin;
     gap: 1vmin;
+
+    opacity: 0;
+    animation: tweenTopTextGroup 1s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenTopTextGroup {
+    from {
+        opacity: 0;
+        scale: 0.9;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
 }
 
 .topTextGroup p {
@@ -1879,10 +1908,38 @@ main>.page {
 
 .topTextGroup p:first-child {
     align-self: flex-start;
+    opacity: 0;
+    animation: tweenTopText 3s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .topTextGroup p:last-child {
     align-self: flex-end;
+    opacity: 0;
+    animation: tweenBottomText 3s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenTopText {
+    from {
+        opacity: 0;
+        transform: translateX(5vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0vmin);
+    }
+}
+
+@keyframes tweenBottomText {
+    from {
+        opacity: 0;
+        transform: translateX(-5vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0vmin);
+    }
 }
 
 .topTextGroup h1 {
@@ -1917,6 +1974,20 @@ main>.page {
     width: 60%;
     /* text-align: justify; */
     /* text-justify: inter-word; */
+    opacity: 0;
+    animation: tweenLeftTextGroup 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenLeftTextGroup {
+    from {
+        opacity: 0;
+        transform: translateY(-2vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0vmin);
+    }
 }
 
 .descriptionTextGroup .left p b {
@@ -1940,12 +2011,29 @@ main>.page {
     width: 100%;
 
     rotate: 5deg;
+    opacity: 0;
 
     object-fit: cover;
     /* filter: drop-shadow(0px 0px 1vmin rgb(0, 0, 0, 0.5)); */
     /* border-radius: 35px; */
     /* background-color: var(--background); */
     /* box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset; */
+
+    animation: tweenRightPFP 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenRightPFP {
+    from {
+        opacity: 0;
+        rotate: 0deg;
+        transform: translateY(2vmin);
+    }
+
+    to {
+        opacity: 1;
+        rotate: 5deg;
+        transform: translateY(0vmin);
+    }
 }
 
 .contactTextGroup {
