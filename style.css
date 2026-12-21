@@ -1491,6 +1491,9 @@ main>.page {
     width: min(100%, 1200px);
 
     padding-top: 5vmin;
+    
+    opacity: 0;
+    animation: page-activeanimation 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 /* Individual blog entry */
@@ -1500,7 +1503,7 @@ main>.page {
     grid-template-columns: clamp(150px, 18vw, 220px) 1fr;
     background-color: var(--background);
 
-    width: 60%;
+    width: 75%;
 
     gap: 3vmin;
     padding: 2vmin;
@@ -1535,7 +1538,7 @@ main>.page {
 
 .blog:hover {
     transform: translateY(-0.5vmin);
-    scale: 1.05;
+    scale: 1.01;
 }
 
 .blog:active {
@@ -1613,11 +1616,11 @@ main>.page {
     display: block;
     flex-shrink: 0;
 
-    width: 60%;
-    height: 1vmin;
+    width: 75%;
+    height: 0.1vmin;
     min-height: 5px;
 
-    margin: 5vmin 0;
+    margin: 2.5vmin 0;
 
     border-radius: 100vmin;
 
