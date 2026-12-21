@@ -763,7 +763,7 @@ main>.page {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 2vmin;
+    gap: 0vmin;
 
     overflow-x: auto;
     overflow-y: hidden;
@@ -775,7 +775,19 @@ main>.page {
     user-select: none;
 
     opacity: 0;
-    animation: tweenProject 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: tweenGallery 2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenGallery {
+    from {
+        opacity: 0;
+        gap: 0vmin;
+    }
+
+    to {
+        opacity: 1;
+        gap: 2vmin;
+    }
 }
 
 /* Arrows for Gallery */
@@ -1491,7 +1503,7 @@ main>.page {
     width: min(100%, 1200px);
 
     padding-top: 5vmin;
-    
+
     opacity: 0;
     animation: page-activeanimation 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
