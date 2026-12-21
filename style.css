@@ -645,6 +645,19 @@ main>.page {
 
 .page.active {
     display: block;
+    opacity: 0;
+
+    animation: page-activeanimation 0.25s linear forwards;
+}
+
+@keyframes page-activeanimation {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .page>div:not(.discContainer, .trackList) {
@@ -669,6 +682,33 @@ main>.page {
     padding-top: 1.5vmin;
     padding-left: 4vmin;
     line-height: var(--line-height-tight);
+    opacity: 0;
+
+    animation: tweenProject 1s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenProject {
+    from {
+        opacity: 0;
+        transform: translateX(-10vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0vmin);
+    }
+}
+
+.role {
+    font-family: "lexend";
+    font-size: var(--font-base);
+    color: var(--secondary);
+    padding-left: 4vmin;
+    line-height: var(--line-height-tight);
+    margin-top: -0.75vmin;
+
+    opacity: 0;
+    animation: tweenProject 1s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .project>p:not(.role) {
@@ -681,23 +721,19 @@ main>.page {
     width: 70%;
     line-height: var(--line-height-body);
     /* padding-top: 1vmin; */
-}
 
-.role {
-    font-family: "lexend";
-    font-size: var(--font-base);
-    color: var(--secondary);
-    padding-left: 4vmin;
-    line-height: var(--line-height-tight);
-    margin-top: -0.75vmin;
+    opacity: 0;
+    animation: tweenProject 1s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-
 
 .project-links {
     display: flex;
     flex-wrap: wrap;
     gap: 2vmin;
     padding-left: 3vmin;
+
+    opacity: 0;
+    animation: tweenProject 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .project-links a {
@@ -737,6 +773,9 @@ main>.page {
     scroll-snap-type: x proximity;
     scroll-padding-left: 4vmin;
     user-select: none;
+
+    opacity: 0;
+    animation: tweenProject 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Arrows for Gallery */
