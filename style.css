@@ -645,6 +645,19 @@ main>.page {
 
 .page.active {
     display: block;
+    opacity: 0;
+
+    animation: page-activeanimation 0.25s linear forwards;
+}
+
+@keyframes page-activeanimation {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .page>div:not(.discContainer, .trackList) {
@@ -669,6 +682,33 @@ main>.page {
     padding-top: 1.5vmin;
     padding-left: 4vmin;
     line-height: var(--line-height-tight);
+    opacity: 0;
+
+    animation: tweenProject 1s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenProject {
+    from {
+        opacity: 0;
+        transform: translateX(-10vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0vmin);
+    }
+}
+
+.role {
+    font-family: "lexend";
+    font-size: var(--font-base);
+    color: var(--secondary);
+    padding-left: 4vmin;
+    line-height: var(--line-height-tight);
+    margin-top: -0.75vmin;
+
+    opacity: 0;
+    animation: tweenProject 1s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .project>p:not(.role) {
@@ -681,23 +721,19 @@ main>.page {
     width: 70%;
     line-height: var(--line-height-body);
     /* padding-top: 1vmin; */
-}
 
-.role {
-    font-family: "lexend";
-    font-size: var(--font-base);
-    color: var(--secondary);
-    padding-left: 4vmin;
-    line-height: var(--line-height-tight);
-    margin-top: -0.75vmin;
+    opacity: 0;
+    animation: tweenProject 1s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-
 
 .project-links {
     display: flex;
     flex-wrap: wrap;
     gap: 2vmin;
     padding-left: 3vmin;
+
+    opacity: 0;
+    animation: tweenProject 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .project-links a {
@@ -727,7 +763,7 @@ main>.page {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 2vmin;
+    gap: 0vmin;
 
     overflow-x: auto;
     overflow-y: hidden;
@@ -737,6 +773,21 @@ main>.page {
     scroll-snap-type: x proximity;
     scroll-padding-left: 4vmin;
     user-select: none;
+
+    opacity: 0;
+    animation: tweenGallery 2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenGallery {
+    from {
+        opacity: 0;
+        gap: 0vmin;
+    }
+
+    to {
+        opacity: 1;
+        gap: 2vmin;
+    }
 }
 
 /* Arrows for Gallery */
@@ -1451,7 +1502,27 @@ main>.page {
 .blogContainer {
     width: min(100%, 1200px);
 
-    padding-top: 5vmin;
+    padding-top: 0vmin;
+
+    opacity: 0;
+    animation: blog-showanimation 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    gap: 0vmin;
+}
+
+@keyframes blog-showanimation {
+    from {
+        opacity: 0;
+        padding-top: 0vmin;
+        gap: 0vmin;
+
+    }
+
+    to {
+        opacity: 1;
+        padding-top: 5vmin;
+        gap: 3vmin;
+
+    }
 }
 
 /* Individual blog entry */
@@ -1461,7 +1532,7 @@ main>.page {
     grid-template-columns: clamp(150px, 18vw, 220px) 1fr;
     background-color: var(--background);
 
-    width: 60%;
+    width: 75%;
 
     gap: 3vmin;
     padding: 2vmin;
@@ -1496,7 +1567,7 @@ main>.page {
 
 .blog:hover {
     transform: translateY(-0.5vmin);
-    scale: 1.05;
+    scale: 1.01;
 }
 
 .blog:active {
@@ -1574,11 +1645,9 @@ main>.page {
     display: block;
     flex-shrink: 0;
 
-    width: 60%;
-    height: 1vmin;
+    width: 75%;
+    height: 0.1vmin;
     min-height: 5px;
-
-    margin: 5vmin 0;
 
     border-radius: 100vmin;
 
@@ -1592,6 +1661,18 @@ main>.page {
     padding: 10vmin 20vmin;
 }
 
+@keyframes tweenArticle {
+    from {
+        opacity: 0;
+        transform: translateY(-5vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0vmin);
+    }
+}
+
 .articleBlog>.title {
     font-family: "forcedsquare";
     font-size: var(--font-xl);
@@ -1599,6 +1680,10 @@ main>.page {
     width: 100%;
     text-align: center;
     color: var(--primary);
+
+    opacity: 0;
+
+    animation: tweenArticle 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>footer>h1 {
@@ -1626,6 +1711,9 @@ main>.page {
     gap: 1.5vmin;
     flex-direction: column;
     margin-top: 2vmin;
+
+    opacity: 0;
+    animation: tweenArticle 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleMeta .blogInfo {
@@ -1666,6 +1754,8 @@ main>.page {
     font-size: var(--font-sm);
     margin-bottom: 2vmin;
     line-height: var(--line-height-body);
+    opacity: 0;
+    animation: tweenArticle 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>p>b {
@@ -1686,6 +1776,9 @@ main>.page {
     margin-top: 2.5vmin;
     margin-bottom: 2vmin;
     line-height: var(--line-height-heading);
+
+    opacity: 0;
+    animation: tweenArticle 1s 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>p,
@@ -1697,6 +1790,10 @@ main>.page {
     color: var(--text);
 }
 
+/* This is nutshell, should be invisible */
+.articleBlog>h3 {
+    opacity: 0;
+}
 
 /* BLOG IMAGE AND CAPTION */
 
@@ -1704,6 +1801,9 @@ main>.page {
     display: block;
     width: 100%;
     border-radius: 2vmin;
+
+    opacity: 0;
+    animation: tweenArticle 1s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .articleBlog>figure>figcaption {
@@ -1746,7 +1846,6 @@ main>.page {
     background-size: cover;
     background-position: top right;
     filter: blur(5px);
-    transform: scale(1.05);
     overflow: hidden;
 
     mask-image: linear-gradient(to bottom,
@@ -1756,6 +1855,21 @@ main>.page {
     -webkit-mask-image: linear-gradient(to bottom,
             rgba(0, 0, 0, 0.9) 0%,
             transparent 100%);
+
+    opacity: 0;
+    animation: tweenCityImage 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenCityImage {
+    from {
+        opacity: 0;
+        transform: translateY(-10vmin) scale(1.05);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0vmin) scale(1.05);
+    }
 }
 
 .topTextGroup {
@@ -1765,6 +1879,21 @@ main>.page {
     width: fit-content;
     margin: 5vmin 0vmin;
     gap: 1vmin;
+
+    opacity: 0;
+    animation: tweenTopTextGroup 1s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenTopTextGroup {
+    from {
+        opacity: 0;
+        scale: 0.9;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
 }
 
 .topTextGroup p {
@@ -1779,10 +1908,38 @@ main>.page {
 
 .topTextGroup p:first-child {
     align-self: flex-start;
+    opacity: 0;
+    animation: tweenTopText 3s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .topTextGroup p:last-child {
     align-self: flex-end;
+    opacity: 0;
+    animation: tweenBottomText 3s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenTopText {
+    from {
+        opacity: 0;
+        transform: translateX(5vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0vmin);
+    }
+}
+
+@keyframes tweenBottomText {
+    from {
+        opacity: 0;
+        transform: translateX(-5vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0vmin);
+    }
 }
 
 .topTextGroup h1 {
@@ -1817,6 +1974,20 @@ main>.page {
     width: 60%;
     /* text-align: justify; */
     /* text-justify: inter-word; */
+    opacity: 0;
+    animation: tweenLeftTextGroup 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenLeftTextGroup {
+    from {
+        opacity: 0;
+        transform: translateY(-2vmin);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0vmin);
+    }
 }
 
 .descriptionTextGroup .left p b {
@@ -1840,12 +2011,29 @@ main>.page {
     width: 100%;
 
     rotate: 5deg;
+    opacity: 0;
 
     object-fit: cover;
     /* filter: drop-shadow(0px 0px 1vmin rgb(0, 0, 0, 0.5)); */
     /* border-radius: 35px; */
     /* background-color: var(--background); */
     /* box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset; */
+
+    animation: tweenRightPFP 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tweenRightPFP {
+    from {
+        opacity: 0;
+        rotate: 0deg;
+        transform: translateY(2vmin);
+    }
+
+    to {
+        opacity: 1;
+        rotate: 5deg;
+        transform: translateY(0vmin);
+    }
 }
 
 .contactTextGroup {
