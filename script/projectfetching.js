@@ -108,6 +108,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                     const mediaContainer = document.createElement("div");
                     mediaContainer.classList.add("clickable-media");
 
+                    const loadingDiv = document.createElement("div");
+                    loadingDiv.classList.add("loading-media");
+                    mediaContainer.appendChild(loadingDiv);
+
+                    const mediaLoaded = (media) => {
+                        media.setAttribute("show", "yes");
+                    }
+
                     let element;
 
                     // FALLBACK MEDIA
@@ -130,6 +138,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                                 element.alt = media.alt || "";
                                 element.loading = "lazy";
                                 element.decoding = "async";
+                                element.setAttribute("show", "no");
+
+                                // Tell css that the media is loaded
+                                element.onload = () => mediaLoaded(element);
                                 break;
 
                             case "video":
@@ -139,10 +151,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                                 element.muted = true;
                                 element.loop = true;
                                 element.playsInline = true;
+                                element.setAttribute("show", "no");
                                 element.setAttribute(
                                     "aria-label",
                                     media.alt || "Project video"
                                 );
+
+                                // Tell css that the media is loaded
+                                element.onloadeddata = () => mediaLoaded(element);
                                 break;
 
                             default:

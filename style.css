@@ -258,7 +258,7 @@ body {
     cursor: pointer;
     opacity: 0.33;
     position: relative;
-    margin-top: -3vmin;
+    /* margin-top: -3vmin; */
     padding-bottom: 1vmin;
 }
 
@@ -869,7 +869,9 @@ main>.page {
 
 /* INDIVIDUAL IMAGE */
 .clickable-media {
-    /* scroll-snap-align: start; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     flex: 0 0 auto;
     height: 40vmin;
@@ -882,6 +884,27 @@ main>.page {
 
     overflow: hidden;
     border-radius: 1vmin;
+}
+
+.loading-media {
+    position: absolute;
+    height: 20%;
+    aspect-ratio: 1 / 1;
+    border: 1vmin solid var(--secondary);
+    rotate: 45deg;
+    z-index: -10;
+
+    animation: loadingSpin 1s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+@keyframes loadingSpin {
+    from {
+        rotate: 45deg;
+    }
+
+    to {
+        rotate: 135deg;
+    }
 }
 
 .clickable-media:hover {
@@ -900,7 +923,19 @@ main>.page {
     width: auto;
 
     object-fit: contain;
+    transition: opacity 0.5s cubic-bezier(0.45, 0, 0.55, 1);
 }
+
+.clickable-media>img[show=yes],
+.clickable-media>video[show=yes]{
+    opacity: 1;
+}
+
+.clickable-media>img[show=no],
+.clickable-media>video[show=no]{
+    opacity: 0;
+}
+
 
 /* FULLSCREEN MEDIA VIEWER */
 

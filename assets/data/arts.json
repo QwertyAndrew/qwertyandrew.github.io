@@ -1,6 +1,34 @@
 {
     "projects": [
         {
+            "title": "Audio Visualizer",
+            "role": "Technical Artist",
+            "description": "A one-month personal project for me to practice Geometry Nodes using Blender. The goal is to create an audio visualizer that's similiar to NoCopyrightSound labels. This project helps me to get a grasp on how Geometry Node works, and enhance my Blender technical skills.",
+            "links": [
+                {
+                    "label": "Fieldnotes",
+                    "url": "fieldnotes/audiovisualizer.html"
+                }
+            ],
+            "media": [
+                {
+                    "type": "video",
+                    "src": "assets/images/works/arts/ncsblob.webm",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsangle.webp",
+                    "alt": ""
+                },
+                {
+                    "type": "image",
+                    "src": "assets/images/works/arts/ncsbts.webp",
+                    "alt": ""
+                }
+            ]
+        },
+        {
             "title": "The Command Wolf Animation",
             "role": "3D Artist, Animator",
             "description": "A one-month personal university project where I had the opportunity to practice my 3D modelling skills using Blender. The goal is to recreate a robot wolf from the Zoids Animated Series. With my professor's guidance, this project helps me to be better at 3D modelling, rigging and animating.",
@@ -33,34 +61,6 @@
                 }
             ],
             "isBestWork": true
-        },
-        {
-            "title": "Audio Visualizer",
-            "role": "Technical Artist",
-            "description": "A one-month personal project for me to practice Geometry Nodes using Blender. The goal is to create an audio visualizer that's similiar to NoCopyrightSound labels. This project helps me to get a grasp on how Geometry Node works, and enhance my Blender technical skills.",
-            "links": [
-                {
-                    "label": "Fieldnotes",
-                    "url": "fieldnotes/audiovisualizer.html"
-                }
-            ],
-            "media": [
-                {
-                    "type": "video",
-                    "src": "assets/images/works/arts/ncsblob.webm",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/ncsangle.webp",
-                    "alt": ""
-                },
-                {
-                    "type": "image",
-                    "src": "assets/images/works/arts/ncsbts.webp",
-                    "alt": ""
-                }
-            ]
         },
         {
             "title": "Formaholic Cover Art",
