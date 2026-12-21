@@ -74,7 +74,79 @@ body {
 
     overflow: hidden;
     background-color: var(--background);
+
 }
+
+.bg-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0.5;
+    background: linear-gradient(0deg, transparent 0%, var(--accent) 100%);
+}
+
+.gradientmask-a,
+.gradientmask-b {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            rgba(248, 250, 252, 1) 0%,
+            rgba(248, 250, 252, 0.55) 6%,
+            rgba(248, 250, 252, 0.02) 12%,
+            rgba(248, 250, 252, 1) 18%,
+            rgba(248, 250, 252, 0.85) 24%,
+            rgba(248, 250, 252, 0.15) 29%,
+            rgba(248, 250, 252, 0.65) 33%,
+            rgba(248, 250, 252, 1) 39%,
+            rgba(248, 250, 252, 0.03) 47%,
+            rgba(248, 250, 252, 1) 53%,
+            rgba(248, 250, 252, 0.05) 58%,
+            rgba(248, 250, 252, 0.40) 64%,
+            rgba(248, 250, 252, 0.0) 71%,
+            rgba(248, 250, 252, 0.90) 78%,
+            rgba(248, 250, 252, 0.20) 83%,
+            rgba(248, 250, 252, 0.50) 88%,
+            rgba(248, 250, 252, 0.02) 94%,
+            rgba(248, 250, 252, 1) 100%);
+    background-size: 200% 100%;
+    pointer-events: none;
+}
+
+.gradientmask-a {
+    background-position: 0% 0%;
+    animation: gradientmask-a-tween 25s linear infinite;
+}
+
+.gradientmask-b {
+    background-position: 200% 0%;
+    opacity: 0.75;
+    animation: gradientmask-b-tween 34s linear infinite;
+}
+
+@keyframes gradientmask-a-tween {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 200% 0%;
+    }
+}
+
+@keyframes gradientmask-b-tween {
+    from {
+        background-position: 200% 0%;
+    }
+
+    to {
+        background-position: 0% 0%;
+    }
+}
+
 
 /* NUTSHELL STUFF */
 .nutshell-bubble {
@@ -1806,7 +1878,7 @@ main>.page {
 }
 
 @media (max-width: 1000px) {
-    
+
     /* For the navigation footer styling */
     .nav-footer {
         padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
