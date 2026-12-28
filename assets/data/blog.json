@@ -28,4 +28,14 @@
             "Geometry Nodes"
         ]
     }
+    ,
+    {
+        "title": "Creating Formaholic Cover Art",
+        "date": "2025-10-29",
+        "image": "assets/images/fieldnotes/formaholic/THUMBNAIL.webp",
+        "url": "fieldnotes/formaholic.html",
+        "tags": [
+            "Art","Shader Nodes"
+        ]
+    }
 ]
